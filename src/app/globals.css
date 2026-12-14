@@ -37,7 +37,7 @@ svg{display:inline-block;flex-shrink:0;vertical-align:middle}
 .actions,.buttons,.filters{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .text-link,.stories a,.resources a,.prose a:not(.button),.chat-log a,.portal a.inline-link{color:var(--deep);text-decoration:underline;text-decoration-color:var(--teal);text-underline-offset:5px}
 .text-link:hover{color:var(--teal)}
-.site-header{position:relative;z-index:30;background:var(--deep);color:white;border-bottom:1px solid #ffffff26}
+.site-header{position:sticky;top:0;z-index:30;background:var(--deep);color:white;border-bottom:1px solid #ffffff26}
 .header-row,.menu,.logo,.section-heading,.footer-base,.piece a,.chat-header,.viewer-top{display:flex;align-items:center;justify-content:space-between}
 .header-row{gap:32px;min-height:84px}
 .logo{justify-content:flex-start;gap:11px;font:700 28px/1 Flamante,Varela,sans-serif;letter-spacing:-.035em;white-space:nowrap}
