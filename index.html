@@ -1,496 +1,352 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baselinks Platform</title>
-<meta name="claude:search" content="A clickable prototype of a branding agency's whole platform: public website, a short guided start form, a library of books, community sign-up, and signed-in hubs for clients, staff and the CEO with payments, deadlines, time zones, targets and alerts. Switch between desktop, mobile and app views. Deep teal and gold, rounded type.">
-<style>
-/* VOICE: calm senior consultant; the facts once, then one next step
-   IDEA: one platform, many doors: the public site, the start form, and three signed-in hubs
-   PICTURE: each screen is the working thing; the device switch shows desktop, mobile and app
-   COLOUR and TYPE: Deep Teal #004C45 leads, Teal #00806D actions, Gold #C9AB4C accent only; Flamante Round heads, Varela Round body and every number
-   LAYOUT: top switcher, then a device frame holding the live screen */
-@font-face{font-family:F;src:url(fonts/fb.ttf);font-weight:700}
-@font-face{font-family:F;src:url(fonts/fm.ttf);font-weight:500}
-@font-face{font-family:P;src:url(fonts/pi.woff);font-style:italic}
-@font-face{font-family:V;src:url(fonts/vr.ttf)}
-@font-face{font-family:A;src:url(fonts/anton.woff2)}
-@font-face{font-family:I;src:url(fonts/inter4.woff2);font-weight:400}
-@font-face{font-family:I;src:url(fonts/inter6.woff2);font-weight:600}
-@font-face{font-family:SG;src:url(fonts/sg6.woff2);font-weight:600}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Baselinks Platform</title>
+    <meta
+      name="claude:search"
+      content="A clickable prototype of a branding agency's whole platform: public website, a short guided start form, a library of books, community sign-up, and signed-in hubs for clients, staff and the CEO with payments, deadlines, time zones, targets and alerts. Switch between desktop, mobile and app views. Deep teal and gold, rounded type."
+    />
+    <link rel="stylesheet" href="css/index.css" />
+    <script src="js/index.js" defer></script>
+  </head>
+  <body>
+    <div class="bar">
+      <b>Baselinks Platform <span class="prototype-version">· prototype 1</span></b>
+      <div class="seg" role="group" aria-label="Device">
+        <button type="button" data-dev="d" aria-pressed="true">Desktop</button>
+        <button type="button" data-dev="m" aria-pressed="false">Mobile web</button>
+        <button type="button" data-dev="app" aria-pressed="false">App</button>
+      </div>
+      <div class="seg" role="group" aria-label="Door" id="doors"></div>
+    </div>
+    <div class="stage">
+      <div class="dev" id="dev"><div id="screen"></div></div>
+    </div>
 
-:root{color-scheme:light;--d:#004C45;--dd:#00332E;--t:#00806D;--g:#C9AB4C;--gi:#7A6420;--ink:#14302B;--mu:#5B6E69;--pa:#F4F7F5;--mi:#EEF4F2;--li:#D5E2DE;--w:#fff;--red:#B42318}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#E3E9E7;color:var(--ink);font:16px/1.55 V,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:F,V,sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
-button,input,select,textarea{font:inherit}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.tyre g{transform-origin:60px 60px;animation:roll 3.2s linear infinite}@keyframes roll{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.tyre g{animation:none}}
-.glide{overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.glide-track{display:flex;gap:14px;width:max-content;animation:glide 60s linear infinite}.glide:hover .glide-track,.glide:focus-within .glide-track{animation-play-state:paused}
-@keyframes glide{to{transform:translateX(-50%)}}
-.glide figure{margin:0;width:230px;flex:none;border-radius:16px;overflow:hidden;background:#00332E;transition:transform .35s}.glide figure:hover{transform:translateY(-6px) rotate(-1deg)}
-.glide img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}.glide figcaption{padding:10px 12px}.glide figcaption b{display:block;font-weight:400;font-size:15px}.glide figcaption small{color:rgba(255,255,255,.65);font-size:12px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin-top:22px;text-align:center}.stats b{display:block;font-family:V;font-weight:400;font-size:44px;color:var(--g);line-height:1.1}.stats small{color:rgba(255,255,255,.75)}
-.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:22px}.quotes blockquote{margin:0;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:18px}.quotes p{margin:0 0 8px;font-family:P;font-style:italic;font-size:18px}.quotes small{color:var(--g)}
-@media (prefers-reduced-motion:reduce){.glide{overflow-x:auto}.glide-track{animation:none}}
-.revs{overflow:hidden;margin-top:22px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.revs-track{display:flex;gap:14px;width:max-content;animation:glide 80s linear infinite reverse}.revs:hover .revs-track{animation-play-state:paused}
-.revs blockquote{margin:0;width:300px;flex:none;border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.04)}
-.revs p{margin:0 0 8px;font-family:P;font-style:italic;font-size:16px;line-height:1.45}.revs .st{font-family:V;font-style:normal;color:var(--g);letter-spacing:.12em;font-size:14px;margin-bottom:6px}.revs small{color:var(--g)}
-@media (prefers-reduced-motion:reduce){.revs{overflow-x:auto}.revs-track{animation:none}}
-</style>
-</head>
-<body>
+    <template id="site-header">
+      <header class="site-header">
+        <a class="site-brand" href="#" data-p="home">
+          <img class="site-mark" src="mark-white.png" alt="" />
+          <span class="brand-name">Baselinks</span>
+        </a>
+        <nav class="site-nav">
+          <a class="site-link" href="#" data-p="work">Work</a>
+          <a class="site-link" href="#" data-p="library">Library</a>
+          <a class="site-link" href="#" data-p="community">Community</a>
+          <a class="site-link" href="#" data-p="founder">Founder</a>
+          <button class="btn gold btn-small" type="button" data-go="start">Start here</button>
+        </nav>
+      </header>
+    </template>
 
-<style>
-.bar{position:sticky;top:0;z-index:20;background:var(--dd);color:#fff;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px max(3vw,12px)}
-.bar b{font-family:F;font-size:18px}
-.seg{display:flex;gap:4px;background:rgba(255,255,255,.08);padding:4px;border-radius:999px;flex-wrap:wrap}
-.seg button{min-height:38px;padding:0 14px;border-radius:999px;border:0;background:transparent;color:#fff;cursor:pointer;font-size:14px}
-.seg button[aria-pressed=true]{background:var(--g);color:var(--d)}
-.stage{padding:20px 12px 60px;display:flex;justify-content:center}
-.dev{background:var(--w);width:100%;max-width:1240px;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,40,35,.18);position:relative}
-.dev.m{max-width:390px;border-radius:36px;border:10px solid #111}
-.dev.app{max-width:390px;border-radius:36px;border:10px solid #111}
-.btn{min-height:44px;padding:0 18px;border-radius:12px;border:0;background:var(--t);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:15px}
-.btn.ghost{background:transparent;border:1.5px solid var(--t);color:var(--t)}.btn.gold{background:var(--g);color:var(--d)}.btn.light{background:#fff;color:var(--d)}
-.btn:focus-visible,.seg button:focus-visible,.chip:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--g);outline-offset:2px}
-.card{background:#fff;border:1px solid var(--li);border-radius:16px;padding:18px}
-.lab{font-size:13px;color:var(--t)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
-.pad{padding:28px clamp(16px,4vw,48px)}
-.pill{display:inline-block;white-space:nowrap;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--mi);color:var(--d)}
-.pill.ok{background:#DDF3EC;color:#0B5D4E}.pill.warn{background:#F7EBD0;color:var(--gi)}.pill.bad{background:#FBE3E1;color:var(--red)}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--li)}
-.row:first-child{border-top:0}
-.sample{font-size:13px;color:var(--mu)}
-.tread{height:10px;background:repeating-linear-gradient(135deg,var(--g) 0 10px,var(--d) 10px 20px)}
-.chip{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--li);background:#fff;color:var(--ink);cursor:pointer;text-align:left}
-.chip[aria-pressed=true]{border-color:var(--t);background:var(--mi);color:var(--d)}
-.dev.m .grid,.dev.app .grid{grid-template-columns:1fr}
-</style>
+    <template id="page-home">
+      <section class="pan dark">
+        <p class="lab text-gold">BRANDING PEOPLE. BRANDING BUSINESSES.</p>
+        <h2 class="hero-heading">Own it.</h2>
+        <p class="sub acc">Know your brand. Then carry it with confidence.</p>
+        <div class="cta">
+          <button class="btn gold" type="button" data-go="start">Start here</button>
+          <button class="btn light" type="button" data-p="work">See the work</button>
+        </div>
+        <img
+          class="vis"
+          src="img/hero.jpg"
+          alt="The Baselinks Own It website hero: Own it, with Clarity, Confidence, Pride in showing it"
+        />
+      </section>
+      <section class="pad recent-work">
+        <div class="glide" aria-label="Recent work, sliding"><div class="glide-track"></div></div>
+        <div class="stats">
+          <div>
+            <b><span class="cnt" data-to="15">0</span>+</b><small>years of design</small>
+          </div>
+          <div>
+            <b><span class="cnt" data-to="60">0</span>+</b><small>projects delivered</small>
+          </div>
+          <div>
+            <b><span class="cnt" data-to="8">0</span></b><small>awards won</small>
+          </div>
+          <div>
+            <b><span class="cnt" data-to="32">0</span></b><small>Google reviews · 4.7★</small>
+          </div>
+        </div>
+        <div class="revs" aria-label="What clients say on Google">
+          <div class="revs-track"></div>
+        </div>
+        <div class="review-actions">
+          <span class="pill rating-pill"><span class="body-font">4.7</span> ★ on Google · <span class="body-font">32</span> reviews</span><a class="btn gold btn-medium" data-review target="_blank" rel="noopener">Worked with us? Leave a review</a>
+        </div>
+        <p class="bonus">
+          <span class="pill bonus-pill">Free: a brand growth consultation worth ₦350,000</span>
+        </p>
+      </section>
 
-<style>
-.pan{position:relative;overflow:hidden;text-align:center;padding:64px clamp(16px,5vw,64px) 0}
-.pan h2{font-size:clamp(40px,7vw,84px);line-height:1}
-.pan .sub{font-size:clamp(18px,2.4vw,24px);margin:12px auto 20px;max-width:640px}
-.pan .acc{font-family:P;font-style:italic;color:var(--g);font-size:clamp(20px,2.6vw,28px)}
-.pan .vis{display:block;margin:36px auto 0;max-width:min(100%,980px);border-radius:14px 14px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.18)}
-.pan.dark{background:var(--d);color:#fff}.pan.ink{background:#0F2622;color:#fff}.pan.paper{background:var(--pa)}
-.pan .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.pan::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(135deg,var(--g) 0 10px,var(--d) 10px 20px)}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
-.tile{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 18px rgba(0,40,35,.08)}
-.tile img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
-.tile b{display:block;padding:10px 12px;font-weight:400;font-size:14px}
-.mcard{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,40,35,.1);display:flex;flex-direction:column}
-.mcard img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
-.mcard div{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
-details.acc{border-bottom:1px solid rgba(255,255,255,.15);padding:14px 0}details.acc summary{cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between}details.acc summary::after{content:"+";color:var(--g)}details.acc[open] summary::after{content:"−"}
-.strike{text-decoration:line-through;text-decoration-thickness:6px;text-decoration-color:var(--g);opacity:.55}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.mq{display:flex;gap:48px;white-space:nowrap;animation:mq 30s linear infinite;width:max-content}
-@media (prefers-reduced-motion:reduce){.mq{animation:none}}
-</style>
-<div class="bar">
-  <b>Baselinks Platform <span style="font-family:V;font-weight:400;font-size:14px;opacity:.8">· prototype 1</span></b>
-  <div class="seg" role="group" aria-label="Device">
-    <button type="button" data-dev="d" aria-pressed="true">Desktop</button>
-    <button type="button" data-dev="m" aria-pressed="false">Mobile web</button>
-    <button type="button" data-dev="app" aria-pressed="false">App</button>
-  </div>
-  <div class="seg" role="group" aria-label="Door" id="doors"></div>
-</div>
-<div class="stage"><div class="dev" id="dev"><div id="screen"></div></div></div>
+      <section class="pan paper">
+        <h2 class="text-brand">Brand Identity.</h2>
+        <p class="sub">Your logo, look and words, built to match the business you are becoming.</p>
+        <p class="sample price-caption">From ₦450,000 + 7.5% VAT</p>
+        <div class="cta">
+          <button class="btn" type="button" data-go="start">Start yours</button>
+          <button class="btn ghost" type="button" data-p="work">See identities</button>
+        </div>
+        <img
+          class="vis"
+          src="img/kitbl.jpg"
+          alt="Baselinks stationery and merch kit: cards, envelope, letterhead, notebook, T-shirt, tote, mug"
+        />
+      </section>
 
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{return JSON.parse(localStorage.getItem('blp_'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('blp_'+k,JSON.stringify(v))}catch(e){}}};
-let dev='d', door='site', page='home', tab=0, form={step:0,a:{}};
+      <section class="pan ink">
+        <h2>Packaging that sells.</h2>
+        <p class="sub">Your product is good. Does your shelf say so?</p>
+        <div class="cta">
+          <button class="btn gold" type="button" data-go="start">Talk packaging</button>
+        </div>
+        <div class="package-images">
+          <img
+            class="package-image"
+            src="img/psaltry.jpg"
+            alt="Psaltry cassava flour, starch and sorbitol packaging"
+          /><img class="package-image" src="img/heritage.jpg" alt="Heritage product flyers" />
+        </div>
+      </section>
 
-/* ---------- shared data ---------- */
-const WORK=[
- {c:'Psaltry International',w:'Branding, print and website',t:'Product launch · UK branding · foundation'},
- {c:'Emmanuel Bakery',w:'Branding and identity',t:'Rebrand'},
- {c:'Jolly Security Limited',w:'Branding and identity',t:'Identity'},
- {c:'Ruvieh Travel and Consults',w:'Branding and website',t:'Identity + web'}];
-const FIXES=[['Google rating claim','Live site says 5 stars from 33. Google shows 4.7 from 32. Show the real number.','Tech'],['Phone link','Shows 0707 000 0867, but tapping it calls 0701 161 7988. One number.','Tech'],['Journal post date','"Digital skills in 2027" links to a 2025 page. Pulled from public; replace with the Own It article.','Content'],['Client logo spelling','"Lynxglow" on the logo row. The client is Lyxglow.','Design'],['No socials, podcast, YouTube','Footer links missing. Add Instagram, Facebook, TikTok, Pinterest, podcast, YouTube.','Tech'],['BaseDirect on the work wall','Hold until the trademark is filed: register before release, as we did for Emmanuel\u2019s Bakery. Then add The Pass.','You'],['House of Wara, Kerith Studio, Basio Studio, Profiler','No finished files here yet. Send the logos and best pieces; they join the wall with no founder name.','Design'],['Review link everywhere','Add the Google review link to emails, invoices, cards, proposals and the site.','Relationship Manager']];
-const REVIEW='https://g.page/r/CcS9bHxPZTPUEAE/review';
-const REVS=[['A very reliable branding company. You should patronize their services','Victoria W.'],['Great guys to work with! Nothing short of quality and timely delivery.','Joseph J.'],['Beautiful organization to work with. Diligent and well detailed. Highly professional.','Larjib Nigeria'],['Baselink is a professional service provider with an excellent skill in logo design, corporate branding, etc. I highly recommend them.','Abiade A.'],['The synonym for \'Baselinks\'...? That would be \'Excellence\'!','Olaniyi O.'],['Great place, fantastic delivery and very professional team of workers','Oluremi O. · Local Guide'],['Very professional and highly recommended for all your branding and products promotions.','Victoria A.'],['Baselinks Business Consults are good in what they do and their customer service was outstanding.','Ucheawaji A.'],['Professionalism at its peak... breath taking','Sola A.'],['They were professional and prompt in their service delivery','Rita L.']];
-let gate=null,got=null;const FREE=[['The rate card','Every service and its starting price, VAT shown. Know your number before you call.','free/rate-card-2026.pdf'],['Own It: seven things','The checklist every business should pass before it spends on branding. Score yourself in two minutes.','free/own-it-checklist.pdf']];
-const freeBlock=()=>`<section class="pad" style="background:var(--d);color:#fff;border-radius:22px;margin:24px 0"><p class="lab" style="color:var(--g)">FREE · FOR YOUR EMAIL</p><h2 style="font-size:32px;margin:6px 0 14px">Take these with you.</h2><div class="grid">${FREE.map((x,i)=>`<div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15);color:#fff"><h3 style="font-size:20px;margin:0 0 6px">${x[0]}</h3><p style="margin:0 0 12px;color:rgba(255,255,255,.75);font-size:14px">${x[1]}</p><button class="btn gold" type="button" data-free="${i}">Get it free</button></div>`).join('')}</div>${gate!==null?`<form id="gate" class="card" style="margin-top:16px;color:var(--ink)"><p class="lab">${esc(FREE[gate][0])}</p>${got===gate?`<p style="margin:6px 0">Thank you. Your copy is ready, and a copy is on its way to your inbox.</p><a class="btn" href="${FREE[gate][2]}" target="_blank" rel="noopener" download>Open your copy</a>`:`<div class="grid"><label>Your name<input id="gn" required autocomplete="name" style="width:100%;min-height:46px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px"></label><label>Email<input id="ge" type="email" required autocomplete="email" style="width:100%;min-height:46px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px"></label><label>Where are you?<select id="gw" style="width:100%;min-height:46px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px"><option>Starting a business</option><option>Growing a business</option><option>Rebuilding a brand</option><option>Running events</option><option>Corporate or institution</option></select></label></div><button class="btn" type="submit" style="margin-top:12px">Send it to me</button>`}</form>`:''}</section>`;
-const SHOW=['Motion graphic','Advert','Campaign','Business card','NFC card','Packaging'];
-const BOOKS=[
- {n:'The Cost of Inaction',k:'Founder book',s:'Live'},
- {n:'The Friction Advantage',k:'Founder book',s:'Live'},
- {n:'The Brand Obstacle Course',k:'Course book',s:'In development'},
- {n:'The Branding Handbook',k:'Handbook · one final edition',s:'Live',arch:'4 older copies moved to Archive'},
- {n:'Folio Series · Book One',k:'Portfolio book',s:'Print-ready'},
- {n:'Business Value Chain Manager Handbook',k:'Team handbook',s:'Internal'},
- {n:'VARS Masterclass',k:'Client relations training',s:'Internal'},
- {n:'Academy Handbooks: Junior, Senior, AI Video',k:'Training',s:'Internal'},
- {n:'Baselinks Brand Book v1',k:'Brand rules',s:'Internal'},
- {n:'The Client Journey Handbook',k:'For sale · 4 licences from ₦45,000 incl. VAT',s:'Live'}];
-const PACKS=[
- {n:'Discovery Session',p:'from ₦100,000 + 7.5% VAT',d:'One structured session. We tell you exactly where to start, no guessing on either side.'},
- {n:'Brand Identity',p:'from ₦450,000 + 7.5% VAT',d:'Logo, visual identity and messaging, growing to a full brand manual as you grow.'},
- {n:'Quick Services',p:'from ₦10,000 + 7.5% VAT',d:'Walk in for a logo concept, cards, flyers, headshots or a print run. No consultation needed.'}];
-const AV=[
- {n:'The Scaling Manufacturer',t:'Premium'},{n:'The Returning Founder',t:'Premium'},{n:'The Global Event Brand',t:'Premium'},{n:'The Locked-Out Business',t:'Standard'},{n:'The Fashion Label',t:'Standard'}];
+      <section class="pan paper">
+        <h2 class="text-brand">One tap. Whole brand.</h2>
+        <p class="sub">
+          An NFC card that opens your contact, your work and your client hub. Paper card to hand over, smart
+          card to tap.
+        </p>
+        <div class="cta">
+          <button class="btn" type="button" data-go="start">Get your card</button>
+        </div>
+        <img class="vis" src="img/kitnfc.jpg" alt="Baselinks NFC card front and back, Tap to open your hub" />
+      </section>
 
-/* upcoming holidays, from today */
-const HOL=[['New Year',0,1],["Valentine's Day",1,14],["Father's Day",5,21],['Independence Day',9,1],['Black Friday',10,27],['Christmas',11,25]];
-function nextHols(){const now=new Date(),y=now.getFullYear();return HOL.map(([n,m,d])=>{let t=new Date(y,m,d);if(t<now)t=new Date(y+1,m,d);return{n,t,days:Math.ceil((t-now)/864e5)}}).sort((a,b)=>a.days-b.days).slice(0,4)}
-const tz=(off)=>{const d=new Date(Date.now()+off*36e5);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
-const fmt=n=>'₦'+n.toLocaleString('en-NG');
+      <section class="pan dark">
+        <h2>Let’s do it.<br />Just do it.<br /><span class="text-gold">Own it.</span></h2>
+        <p class="sub acc">How a farewell became a slogan, and what it taught us.</p>
+        <div class="cta">
+          <button class="btn light" type="button" data-p="library">Read the article</button>
+        </div>
+        <div class="journal-images">
+          <img class="journal-image" src="img/slide1.jpg" alt="" /><img
+            class="journal-image"
+            src="img/slide2.jpg"
+            alt=""
+          /><img class="journal-image" src="img/slide4.jpg" alt="" /><img
+            class="journal-image"
+            src="img/mag3.jpg"
+            alt=""
+          />
+        </div>
+      </section>
 
-/* ---------- public site ---------- */
-const nav=()=>`<header style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px clamp(16px,4vw,48px);background:var(--d);color:#fff">
-<a href="#" data-p="home" style="display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none"><img src="mark-white.png" alt="" style="height:28px"><span style="font-family:F;font-size:20px">Baselinks</span></a>
-<nav style="display:flex;gap:16px;flex-wrap:wrap;font-size:14px;align-items:center">${[['work','Work'],['library','Library'],['community','Community'],['founder','Founder']].map(([p,l])=>`<a href="#" data-p="${p}" style="color:#fff;text-decoration:none">${l}</a>`).join('')}<button class="btn gold" type="button" data-go="start" style="min-height:38px">Start here</button></nav></header>`;
-const foot=()=>`<div class="tread"></div><footer class="pad" style="background:var(--dd);color:#fff;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px">
-<div><b style="font-family:F;font-size:20px">Own it.</b><p style="margin:6px 0 0;color:rgba(255,255,255,.75)">Baselinks Business Consult · RC 1891105<br>3rd floor, Prime Mall, Orchid Road, Lekki, Lagos<br>+234 707 000 0867 · info@baselinksng.com</p></div>
-<div style="display:flex;flex-direction:column;gap:6px">${[['Instagram','https://www.instagram.com/baselinksng'],['Facebook','https://facebook.com/baselinksng'],['TikTok','https://www.tiktok.com/@baselinksng'],['Pinterest','https://pin.it/7bFZprmLE'],['WhatsApp','https://wa.me/2347070000867']].map(([n,u])=>`<a href="${u}" style="color:var(--g)">${n}</a>`).join('')}</div></footer>`;
+      <section class="pad paper-section">
+        <p class="lab">SELECTED WORK</p>
+        <h2 class="portfolio-heading">Real brands. Real Lagos. Moving forward.</h2>
+        <div class="wall"></div>
+        <div class="portfolio-actions">
+          <button class="btn ghost" type="button" data-p="work">See all work</button>
+        </div>
+      </section>
 
-const WORKS=[['psaltry','Psaltry International','Packaging · cassava and sorbitol'],['alero','Alero Foods','Brand identity · fleet'],['purijoy','Purijoy','Logo design'],['dd','D&D','Brand identity · stationery'],['evolution','Psaltry','Logo evolution 2005 → 2022'],['wayei','WAYEI','Logo · education institute'],['bodyvigor','Body Vigor','Business card'],['tee','Tee Digital','Business card'],['heritage','Heritage','Product flyers'],['foundation','Psaltry Foundation','Brand applications'],['toriah','Toriah Cocktail','Logo sketch'],['patricia','Patricia & James','Swing tag'],['dcards','D\u2019Posh Events','Business card and tap card'],['dposh_site','D\u2019Posh Events','Website · season film · rate card'],['fairy_crest','The Fairy Post','Monogram · animated guest pass']];
-const SITE={
-iamsam:()=>{const R='#D7261E';const card=CARDS[1],m=store.get('mode_'+card.id,card.def),M=MODES.find(x=>x.k===m)||MODES[0];
-const H=(t,c='#fff')=>`<h2 style="font-family:A;font-weight:400;font-size:clamp(44px,8vw,104px);line-height:.95;color:${c};letter-spacing:.01em">${t}</h2>`;
-return `<div style="background:#0B0B0B;color:#fff;font-family:I">
-<header style="display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px);position:sticky;top:0;background:rgba(11,11,11,.92);z-index:3"><span style="font-family:A;font-size:26px">IAM<span style="color:${R}">SAM</span></span><nav style="display:flex;gap:16px;align-items:center;font-size:14px"><a href="#sk" style="color:#fff">Sketches</a><a href="#road" style="color:#fff">Travels</a><a href="#tap" style="color:#fff">My card</a><a class="btn" href="https://wa.me/2347085379979" style="background:${R};min-height:38px">Work with me</a></nav></header>
-<section style="padding:56px clamp(16px,4vw,48px) 40px"><p style="color:${R};letter-spacing:.24em;font-size:13px;font-weight:600">YOMI BALOGUN S. · BRAND CONSULTANT &amp; CREATIVE DIRECTOR</p>
-${H('YOUR BUSINESS HAS<br>OUTGROWN YOUR BRAND.')}<p style="font-family:A;font-size:clamp(30px,4.5vw,56px);color:${R};margin:10px 0 18px">WE FIX THAT.</p>
-<p style="max-width:620px;font-size:18px;color:#ccc;margin:0 0 22px">I help B2B and SME brands turn attention into revenue. Designing since 2009. Brands across 8+ countries.</p>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/2347085379979" style="background:${R}">Start a conversation</a><a class="btn ghost" href="#sk" style="border-color:#fff;color:#fff">See the sketches</a></div></section>
-<div style="height:6px;background:${R}"></div>
-<section id="sk" style="padding:56px clamp(16px,4vw,48px)"><p style="color:${R};letter-spacing:.24em;font-size:13px;font-weight:600">SKETCH FIRST. ALWAYS.</p>${H('EVERY BRAND STARTS<br>ON PAPER.')}
-<p style="max-width:620px;color:#bbb;margin:14px 0 24px">In a world where anyone can generate a logo in seconds, the pencil is the proof. These are real first thoughts, drawn by hand before a single pixel.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px">${[['toriah','Toriah Cocktail'],['surveil','Surveillance Security System'],['wysketch','Women & Youth Education'],['hez','Hez Outfit']].map(([i,n],k)=>`<figure style="margin:0;background:#fff;padding:10px 10px 6px;transform:rotate(${[-1.5,1,-.8,1.4][k]}deg)"><img src="img/${i}.jpg" alt="Pencil sketch: ${n}" style="width:100%;display:block;filter:grayscale(1) contrast(1.1)"><figcaption style="color:#111;font-size:13px;padding:6px 2px">${n}</figcaption></figure>`).join('')}</div></section>
-<section style="padding:56px clamp(16px,4vw,48px);background:#141414"><p style="color:${R};letter-spacing:.24em;font-size:13px;font-weight:600">FROM SKETCH TO SHELF</p>${H('THEN IT GOES OUT<br>INTO THE WORLD.')}
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:22px">${[['evolution','Psaltry · logo evolution 2005 → 2022'],['psaltry','Psaltry · cassava and sorbitol launch'],['foundation','Psaltry Foundation'],['alero','Alero Foods · fleet']].map(([i,n])=>`<figure style="margin:0"><img src="img/${i}.jpg" alt="${n}" style="width:100%;display:block;border-radius:6px"><figcaption style="color:#aaa;font-size:13px;margin-top:6px">${n}</figcaption></figure>`).join('')}</div>
-<p style="color:#888;font-size:14px;margin-top:14px">As Brand Creative Director for Psaltry International: the leadership retreat, the sorbitol plant launch, the UK branding and the foundation.</p></section>
-<section id="road" style="padding:56px clamp(16px,4vw,48px)"><p style="color:${R};letter-spacing:.24em;font-size:13px;font-weight:600">THE ROAD IS THE RÉSUMÉ</p>${H('WHERE THE WORK<br>HAS TAKEN ME.')}
-<div style="margin-top:24px">${[['IBADAN','Grew up in Odo Ona Apata. Taught maths and English.'],['ILE-IFE','Electrical/Electronics Engineering, Ife Polytechnic.'],['LAGOS · 2012','Student President, Professional Pilot Ground School, Stay Up Aviation.'],['ACCRA · 2012–2016','Graphics and web design, IPMC. User-centred design at CEIBS.'],['KIGALI','Conference and exhibition, as Brand Creative Director.'],['NAIROBI','Strathmore Business School, international marketing immersion.'],['DUBAI · NETHERLANDS','Brand work, on the ground.'],['LAGOS · NOW','Baselinks. Lagos Business School. B.O.S.S. pioneer cohort.']].map(([c,t])=>`<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;border-top:1px solid #2a2a2a;padding:16px 0"><span style="font-family:A;font-size:clamp(28px,4vw,44px);min-width:min(100%,360px)">${c}</span><span style="color:#aaa;flex:1;min-width:220px">${t}</span></div>`).join('')}</div>
-<p style="color:#777;font-size:13px">Trip films drop in here as they are edited. Every clip is evidence.</p></section>
-<section style="padding:48px clamp(16px,4vw,48px);background:${R};color:#fff;display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between">${[['15+','years designing'],['8+','countries'],['60+','projects'],['1','Edge Award: Outstanding Creative Visual Story Teller']].map(([a,b])=>`<div style="max-width:240px"><div style="font-family:A;font-size:56px;line-height:1">${a}</div><div style="font-size:14px">${b}</div></div>`).join('')}</section>
-<section id="tap" style="padding:56px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px;align-items:center"><div><p style="color:${R};letter-spacing:.24em;font-size:13px;font-weight:600">JUST TAPPED MY CARD?</p>${H('HERE IS WHAT<br>I WANT YOU TO SEE.')}<p style="color:#aaa;margin-top:14px">My card shows different things on different days. Right now it is set to: <b style="color:#fff">${M.n}</b>.</p><p class="sample" style="color:#666">Live preview of IS · 001. Change it from the CEO hub, My card.</p></div>
-<div style="margin:0 auto;width:min(100%,300px);border:9px solid #222;border-radius:34px;overflow:hidden;background:#111;min-height:480px;display:flex;flex-direction:column"><div style="padding:22px 20px 14px;text-align:center"><div style="font-family:A;font-size:22px">IAM<span style="color:${R}">SAM</span></div><h3 style="font-family:A;font-weight:400;font-size:26px;margin:14px 0 0">${M.title(card)}</h3></div><div style="background:#fff;color:#14302B;flex:1;border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px">${M.body(card)}</div></div></section>
-<footer style="padding:30px clamp(16px,4vw,48px);border-top:1px solid #222;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:#888"><span>sambalogun.com · test home of the Tap + Hub card</span><span>${[['Instagram','https://www.instagram.com/iamsambalogun'],['Behance','https://www.behance.net/balogunsamson'],['Telegram','https://t.me/iamsambalogun'],['WhatsApp','https://wa.me/2347085379979']].map(([n,u])=>`<a href="${u}" style="color:#fff;margin-left:14px">${n}</a>`).join('')}</span></footer></div>`},
-bd:()=>{const L='#C8F03C',BG='#0F110D',P='#161912',BR='#2E3328',MU='#A9AE9F';const h=(t,sz)=>`<h2 style="font-family:SG;font-weight:600;font-size:${sz||'clamp(36px,6vw,72px)'};line-height:1.02;letter-spacing:-.02em">${t}</h2>`;
-const pass=(name,tag,rot)=>`<div style="width:280px;max-width:100%;background:${P};border:1px solid ${BR};border-radius:18px;padding:20px;transform:rotate(${rot}deg);box-shadow:0 20px 50px rgba(0,0,0,.5);position:relative"><div style="display:flex;justify-content:space-between;font-size:12px;color:${MU};letter-spacing:.14em"><span>BASEDIRECT PASS</span><span style="color:${L}">${tag}</span></div><div style="font-family:SG;font-size:30px;margin:18px 0 4px">${name}</div><div style="color:${MU};font-size:13px">Hosted by D’Posh Events</div><div style="border-top:1px dashed ${BR};margin:16px -20px;"></div><div style="display:flex;justify-content:space-between;align-items:end"><div><div style="font-size:12px;color:${MU}">TABLE</div><div style="font-family:SG;font-size:26px;color:${L}">07</div></div><div style="width:64px;height:64px;background:repeating-conic-gradient(${L} 0 25%,${BG} 0 50%) 0 0/16px 16px;border-radius:6px"></div></div></div>`;
-return `<div style="background:${BG};color:#F2F4EC;font-family:I">
-<header style="display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px)"><span style="font-family:SG;font-size:24px;letter-spacing:-.02em">base<span style="color:${L}">direct</span></span><a class="btn" href="https://wa.me/2347070000867" style="background:${L};color:${BG};min-height:40px">Book a demo</a></header>
-<section style="padding:48px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px;align-items:center"><div><p style="color:${L};letter-spacing:.16em;font-size:13px;font-weight:600">EVENT ACCESS · GUEST EXPERIENCE</p>${h('Every guest expected.<br>Every entry accounted for.','clamp(40px,6.5vw,80px)')}<p style="color:${MU};font-size:19px;margin:16px 0 22px">For planners: control at the door. For celebrants: the feeling of being honoured.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="https://wa.me/2347070000867" style="background:${L};color:${BG}">Book a demo</a><a class="btn ghost" href="#how" style="border-color:${L};color:${L}">How it works</a></div></div>
-<div style="display:flex;justify-content:center;gap:0;position:relative;min-height:330px;align-items:center">${pass('Mrs. Adeleye','VIP',-6)}<div style="margin-left:-120px;margin-top:60px">${pass('Tolu Bakare','CHECKED IN',5)}</div></div></section>
-<section id="how" style="padding:48px clamp(16px,4vw,48px);background:${P}">${h('One link. Invite to thank-you.')}<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:24px">${[['01','Invite','A branded link with the celebrant’s monogram in motion.'],['02','RSVP','Guests confirm and get their own pass.'],['03','The door','Scan or tap. The planner sees every arrival live.'],['04','Guest book','Wishes, photos and voice notes for the celebrant.'],['05','Thank-you','A personal thank-you goes to every guest after.']].map(([n,a,b])=>`<div style="border:1px solid ${BR};border-radius:14px;padding:18px"><div style="font-family:SG;color:${L};font-size:28px">${n}</div><h3 style="font-family:SG;font-size:22px;margin:8px 0 6px">${a}</h3><p style="margin:0;color:${MU};font-size:14px">${b}</p></div>`).join('')}</div></section>
-<section style="padding:48px clamp(16px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:30px"><div><p style="color:${L};letter-spacing:.16em;font-size:13px;font-weight:600">FOR PLANNERS</p>${h('Your name on every pass.','clamp(30px,4.5vw,52px)')}<p style="color:${MU}">Sold through you, never around you. You earn through the trade price. Guest data stays with your event.</p></div>
-<div style="display:flex;flex-direction:column;gap:10px">${['Design and set-up sold through the planner, never direct to their client.','Guest data stays with the event. No marketing to guests or celebrants.','The planner’s name on every pass.','Planners earn through the trade price, so nobody goes around them.'].map((t,i)=>`<div style="display:flex;gap:14px;border-top:1px solid ${BR};padding:12px 0"><span style="font-family:SG;color:${L}">${i+1}</span><span>${t}</span></div>`).join('')}</div></section>
-<section style="padding:48px clamp(16px,4vw,48px);background:${L};color:${BG}">${h('From 50 guests to 500.')}<p style="font-size:18px;max-width:640px;margin:12px 0 0">Intimate is exclusive, not small. Weddings, birthdays, retreats, seminars and brand activations. First live run: a fairy-tale fifth birthday in Lagos, hosted by D’Posh Events.</p></section>
-<section style="padding:48px clamp(16px,4vw,48px);text-align:center">${h('Your next event, handled at the door.')}<a class="btn" href="https://wa.me/2347070000867" style="background:${L};color:${BG};margin-top:20px">Book a demo</a></section>
-<footer style="padding:24px clamp(16px,4vw,48px);border-top:1px solid ${BR};display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:${MU};font-size:13px"><span>basedirectng.com · @basedirectng</span><span>A Baselinks Holding company</span></footer></div>`},
+      <section class="pad proof-row" aria-label="Proof">
+        <div>
+          <div class="proof-number">60+</div>
+          <div class="sample">projects</div>
+        </div>
+        <div>
+          <div class="proof-number">8</div>
+          <div class="sample">awards</div>
+        </div>
+        <div>
+          <div class="proof-number">5.0 ★</div>
+          <div class="sample">33 Google reviews</div>
+        </div>
+        <div>
+          <div class="proof-number">8+</div>
+          <div class="sample">countries served</div>
+        </div>
+      </section>
 
-siteb:()=>`<div style="background:#0B1F1B;color:#fff;min-height:100%">
-<header style="display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,48px)"><img src="mark-white.png" alt="Baselinks" style="height:30px"><button class="btn gold" type="button" data-go="start" style="min-height:38px">Start here</button></header>
-<section style="padding:40px clamp(16px,4vw,48px) 20px"><p class="lab" style="color:var(--g)">1977 · A FAREWELL</p>
-<h1 style="font-size:clamp(52px,13vw,200px);line-height:.92"><span class="strike">Let\u2019s do it.</span><br><span style="opacity:.8">Just do it.</span><br><span style="color:var(--g)">Own it.</span></h1></section>
-<div style="overflow:hidden;border-block:1px solid rgba(255,255,255,.15);padding:14px 0;margin:30px 0"><div class="mq">${Array(2).fill(['“I know more about my business now.”','“I’m more confident.”','“I’m excited to share my brand.”','“We never knew it would be this thorough and deep.”']).flat().map(t=>`<span style="font-family:P;font-style:italic;font-size:clamp(22px,3vw,34px);color:var(--g)">${t}</span>`).join('')}</div></div>
-<section style="padding:20px clamp(16px,4vw,48px)"><p class="lab" style="color:var(--g)">TRY IT</p><h2 style="font-size:clamp(30px,5vw,56px);margin:6px 0 14px">Type your brand. Watch it own it.</h2>
-<label for="bname" style="position:absolute;left:-9999px">Your brand name</label><input id="bname" placeholder="Your brand name" maxlength="24" style="min-height:52px;width:min(100%,460px);border-radius:12px;border:0;padding:0 16px;font-size:20px">
-<div id="bposter" style="margin-top:20px;aspect-ratio:4/5;max-width:420px;background:var(--d);border-radius:16px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden"><span class="lab" style="color:var(--g)">BASELINKS · FOR</span><div><div id="bn" style="font-family:F;font-size:clamp(34px,7vw,56px);line-height:1;word-break:break-word">Your Brand</div><div style="font-family:F;font-size:clamp(52px,10vw,88px);color:var(--g);line-height:1">Own it.</div></div><span class="tread" style="position:absolute;left:0;right:0;bottom:0;height:10px"></span></div></section>
-<section style="padding:40px clamp(16px,4vw,48px)"><h2 style="font-size:clamp(30px,5vw,56px);margin-bottom:20px">Proof, not promises.</h2>
-<div style="columns:3 220px;column-gap:12px">${WORKS.map(([i,c,w],k)=>`<figure style="margin:0 0 12px;break-inside:avoid;transform:rotate(${(k%3-1)*1.4}deg)"><img src="img/${i}.jpg" alt="${c}: ${w}" style="width:100%;border-radius:10px;display:block"><figcaption style="font-size:13px;color:rgba(255,255,255,.7);margin-top:6px">${c} · ${w}</figcaption></figure>`).join('')}</div></section>
-<section style="padding:60px clamp(16px,4vw,48px);text-align:center;background:var(--g);color:var(--d)"><h2 style="font-size:clamp(40px,9vw,120px)">Your turn.</h2><p style="font-size:20px;margin:10px 0 20px">Two minutes. One recommendation. No price list.</p><button class="btn" type="button" data-go="start" style="background:var(--d)">Start here</button></section>
-</div>`,
+      <section class="pad resources">
+        <h2 class="resources-heading">Keep going.</h2>
+        <div class="grid">
+          <div class="mcard">
+            <img src="img/mag3.jpg" alt="Baselinks Journal magazine page" />
+            <div>
+              <h3 class="text-lg">Free book: The Cost of Inaction</h3>
+              <p class="muted-copy">What waiting is really costing your business.</p>
+              <form class="signup-form" id="sub">
+                <label class="sr-only" for="em">Email</label><input class="signup-input" id="em" type="email" placeholder="Your email" required /><button
+                  class="btn"
+                  type="submit">
+                  Send it
+                </button>
+                <p id="subok" aria-live="polite" class="sample signup-status"></p>
+              </form>
+            </div>
+          </div>
+          <div class="mcard">
+            <img src="img/slide4.jpg" alt="Client words: I know more about my business now" />
+            <div>
+              <h3 class="text-lg">Academy · AI for Business Owners</h3>
+              <p class="muted-copy">
+                One day. Brand voice, a month of posts, WhatsApp replies and your first ad. Coming soon.
+              </p>
+              <form class="signup-form" id="wait">
+                <label class="sr-only" for="wn">Email</label><input class="signup-input" id="wn" type="email" required placeholder="Your email" /><button
+                  class="btn"
+                  type="submit">
+                  Save my seat
+                </button>
+                <p id="waitok" aria-live="polite" class="sample signup-status"></p>
+              </form>
+            </div>
+          </div>
+          <div class="mcard">
+            <img src="img/poster.jpg" alt="Own it poster" />
+            <div>
+              <h3 class="text-lg">Periscopers community</h3>
+              <p class="muted-copy">A small circle for founders who want to be seen further.</p>
+              <button class="btn ghost push-bottom" type="button" data-p="community">Ask to join</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-home:()=>`${nav()}
-<section class="pan dark"><p class="lab" style="color:var(--g)">BRANDING PEOPLE. BRANDING BUSINESSES.</p>
-<h2 style="font-size:clamp(72px,15vw,190px);margin-top:10px">Own it.</h2>
-<p class="sub acc">Know your brand. Then carry it with confidence.</p>
-<div class="cta"><button class="btn gold" type="button" data-go="start">Start here</button><button class="btn light" type="button" data-p="work">See the work</button></div>
-<img class="vis" src="img/hero.jpg" alt="The Baselinks Own It website hero: Own it, with Clarity, Confidence, Pride in showing it"></section>
-<section class="pad" style="background:var(--d);color:#fff;padding-top:18px;padding-bottom:28px"><div class="glide" aria-label="Recent work, sliding"><div class="glide-track">${[...WORKS,...WORKS].map(([i,c,w])=>`<figure><img src="img/${i}.jpg" alt="${esc(c)}: ${esc(w)}" loading="lazy"><figcaption><b>${esc(c)}</b><small>${esc(w)}</small></figcaption></figure>`).join('')}</div></div>
-<div class="stats">${[[15,'+','years of design'],[60,'+','projects delivered'],[8,'','awards won'],[32,'','Google reviews · 4.7★']].map(([n,p,l])=>`<div><b><span class="cnt" data-to="${n}">0</span>${p}</b><small>${l}</small></div>`).join('')}</div>
-<div class="revs" aria-label="What clients say on Google"><div class="revs-track">${[...REVS,...REVS].map(([q,w])=>`<blockquote><p class="st">★★★★★</p><p>“${esc(q)}”</p><small>${esc(w)} · Google</small></blockquote>`).join('')}</div></div><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px"><span class="pill" style="background:#fff;color:var(--d)"><span style="font-family:V">4.7</span> ★ on Google · <span style="font-family:V">32</span> reviews</span><a class="btn gold" href="${REVIEW}" target="_blank" rel="noopener" style="min-height:40px">Worked with us? Leave a review</a></div>
-<p style="text-align:center;margin:18px 0 0"><span class="pill" style="background:var(--g);color:var(--dd,#00332E)">Free: a brand growth consultation worth ₦350,000</span></p></section>
+      <div class="pad downloads-wrap"></div>
+      <footer class="pad home-footer">
+        <div class="tread footer-tread"></div>
+        <b class="footer-brand">Own it.</b>
+        <details class="acc">
+          <summary>Explore</summary>
+          <p class="footer-list">Work<br />Library<br />Community<br />Academy</p>
+        </details>
+        <details class="acc">
+          <summary>Start</summary>
+          <p class="footer-list">Discovery Session<br />Brand Identity<br />Quick Services<br />Start form</p>
+        </details>
+        <details class="acc">
+          <summary>Company</summary>
+          <p class="footer-list">Founder<br />Careers<br />Journal<br />Podcast</p>
+        </details>
+        <details class="acc">
+          <summary>Contact</summary>
+          <p class="footer-list">
+            +234 707 000 0867<br />info@baselinksng.com<br />3rd floor, Prime Mall, Orchid Road, Lekki
+          </p>
+        </details>
+        <p class="social-links">
+          <a class="text-gold" href="https://www.instagram.com/baselinksng">Instagram</a>
+          <a class="text-gold" href="https://facebook.com/baselinksng">Facebook</a>
+          <a class="text-gold" href="https://www.tiktok.com/@baselinksng">TikTok</a>
+          <a class="text-gold" href="https://pin.it/7bFZprmLE">Pinterest</a>
+          <a class="text-gold" href="https://www.behance.net/balogunsamson">Behance</a>
+          <a class="text-gold" href="https://wa.me/2347070000867">WhatsApp</a>
+        </p>
+        <p class="sample legal">Baselinks Business Consult · RC 1891105 · Nigeria</p>
+      </footer>
+    </template>
 
-<section class="pan paper"><h2 style="color:var(--d)">Brand Identity.</h2><p class="sub">Your logo, look and words, built to match the business you are becoming.</p>
-<p class="sample" style="margin:-8px 0 18px">From ₦450,000 + 7.5% VAT</p>
-<div class="cta"><button class="btn" type="button" data-go="start">Start yours</button><button class="btn ghost" type="button" data-p="work">See identities</button></div>
-<img class="vis" src="img/kitbl.jpg" alt="Baselinks stationery and merch kit: cards, envelope, letterhead, notebook, T-shirt, tote, mug"></section>
+    <template id="page-work">
+      <section class="pan dark work-hero">
+        <h2>The work.</h2>
+        <p class="sub acc">Every brand we have moved forward.</p>
+      </section>
+      <section class="pad"><div class="wall"></div></section>
+    </template>
 
-<section class="pan ink"><h2>Packaging that sells.</h2><p class="sub">Your product is good. Does your shelf say so?</p>
-<div class="cta"><button class="btn gold" type="button" data-go="start">Talk packaging</button></div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;max-width:980px;margin:36px auto 0"><img src="img/psaltry.jpg" alt="Psaltry cassava flour, starch and sorbitol packaging" style="width:100%;border-radius:14px 14px 0 0;display:block"><img src="img/heritage.jpg" alt="Heritage product flyers" style="width:100%;border-radius:14px 14px 0 0;display:block"></div></section>
+    <template id="page-library">
+      <section class="pad">
+        <h1 class="page-title">Library</h1>
+        <p class="muted">One shelf for every book and handbook. Older copies are archived, never deleted.</p>
+        <div class="card"></div>
+        <p class="sample mt-8">Internal books show only after a staff sign-in.</p>
+      </section>
+    </template>
 
-<section class="pan paper"><h2 style="color:var(--d)">One tap. Whole brand.</h2><p class="sub">An NFC card that opens your contact, your work and your client hub. Paper card to hand over, smart card to tap.</p>
-<div class="cta"><button class="btn" type="button" data-go="start">Get your card</button></div>
-<img class="vis" src="img/kitnfc.jpg" alt="Baselinks NFC card front and back, Tap to open your hub"></section>
+    <template id="page-community">
+      <section class="pad">
+        <h1 class="page-title">Community</h1>
+        <div class="grid mt-16">
+          <div class="card">
+            <p class="lab">FOR FOUNDERS</p>
+            <h3 class="community-heading">Baselinks Community</h3>
+            <p class="card-copy">149 business owners already in. Lessons first, pitches last.</p>
+            <a class="btn" href="https://facebook.com/baselinksng">Join the group</a>
+          </div>
+          <div class="card">
+            <p class="lab">BY INVITATION</p>
+            <h3 class="community-heading">Periscopers</h3>
+            <p class="card-copy">
+              A small circle for founders who want to be seen further. Ask to be considered.
+            </p>
+            <button class="btn ghost" type="button" data-go="start">Ask to join</button>
+          </div>
+          <div class="card">
+            <p class="lab">EVERY WEEK</p>
+            <h3 class="community-heading">The Baselinks letter</h3>
+            <p class="card-copy">One lesson, one case study, one offer. Free book when you join.</p>
+            <button class="btn ghost" type="button" data-p="home">Get the book</button>
+          </div>
+        </div>
+      </section>
+    </template>
 
-<section class="pan dark"><h2>Let\u2019s do it.<br>Just do it.<br><span style="color:var(--g)">Own it.</span></h2><p class="sub acc">How a farewell became a slogan, and what it taught us.</p>
-<div class="cta"><button class="btn light" type="button" data-p="library">Read the article</button></div>
-<div style="display:flex;gap:14px;justify-content:center;margin:36px auto 0;max-width:980px">${['slide1','slide2','slide4','mag3'].map(n=>`<img src="img/${n}.jpg" alt="" style="width:24%;min-width:0;border-radius:12px 12px 0 0;display:block">`).join('')}</div></section>
+    <template id="page-founder">
+      <section class="pad founder">
+        <div class="founder-portrait">Founder photo</div>
+        <div class="founder-bio">
+          <p class="lab">THE FOUNDER</p>
+          <h1 class="founder-name">Samson Balogun</h1>
+          <p class="mb-12">
+            Brand consultant and creative director. Designing since 2009, trained in graphics and web design
+            in Accra, and the Edge Awards' Outstanding Creative Visual Story Teller of the Year.
+          </p>
+          <p class="founder-intro">
+            He built Baselinks to run without him in every room: a system, not a person.
+          </p>
+          <a class="btn" href="https://www.behance.net/balogunsamson">See his portfolio</a>
+        </div>
+      </section>
+    </template>
 
-<section class="pad" style="background:var(--pa)"><p class="lab">SELECTED WORK</p><h2 style="font-size:clamp(32px,5vw,52px);color:var(--d);margin:6px 0 18px">Real brands. Real Lagos. Moving forward.</h2>
-<div class="wall">${WORKS.slice(0,8).map(([i,c,w])=>`<div class="tile"><img src="img/${i}.jpg" alt="${c}: ${w}"><b>${c}<br><small class="sample">${w}</small></b></div>`).join('')}</div>
-<div style="text-align:center;margin-top:18px"><button class="btn ghost" type="button" data-p="work">See all work</button></div></section>
+    <template id="site-footer">
+      <div class="tread"></div>
+      <footer class="pad site-footer">
+        <div>
+          <b class="brand-name">Own it.</b>
+          <p class="footer-description">
+            Baselinks Business Consult · RC 1891105<br />3rd floor, Prime Mall, Orchid Road, Lekki, Lagos<br />+234
+            707 000 0867 · info@baselinksng.com
+          </p>
+        </div>
+        <div class="footer-links">
+          <a class="text-gold" href="https://www.instagram.com/baselinksng">Instagram</a>
+          <a class="text-gold" href="https://facebook.com/baselinksng">Facebook</a>
+          <a class="text-gold" href="https://www.tiktok.com/@baselinksng">TikTok</a>
+          <a class="text-gold" href="https://pin.it/7bFZprmLE">Pinterest</a>
+          <a class="text-gold" href="https://wa.me/2347070000867">WhatsApp</a>
+        </div>
+      </footer>
+    </template>
 
-<section class="pad" aria-label="Proof" style="display:flex;gap:28px;flex-wrap:wrap;justify-content:space-around;text-align:center">
-${[['60+','projects'],['8','awards'],['5.0 ★','33 Google reviews'],['8+','countries served']].map(([a,b])=>`<div><div style="font-size:40px;color:var(--d)">${a}</div><div class="sample">${b}</div></div>`).join('')}</section>
-
-<section class="pad" style="background:#EAF1EF"><h2 style="font-size:clamp(28px,4vw,40px);color:var(--d);margin-bottom:16px">Keep going.</h2>
-<div class="grid">
-<div class="mcard"><img src="img/mag3.jpg" alt="Baselinks Journal magazine page"><div><h3 style="font-size:22px">Free book: The Cost of Inaction</h3><p style="margin:0;color:var(--mu)">What waiting is really costing your business.</p><form id="sub" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><label for="em" style="position:absolute;left:-9999px">Email</label><input id="em" type="email" placeholder="Your email" required style="flex:1;min-height:44px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px"><button class="btn" type="submit">Send it</button><p id="subok" aria-live="polite" class="sample" style="width:100%;margin:0"></p></form></div></div>
-<div class="mcard"><img src="img/slide4.jpg" alt="Client words: I know more about my business now"><div><h3 style="font-size:22px">Academy · AI for Business Owners</h3><p style="margin:0;color:var(--mu)">One day. Brand voice, a month of posts, WhatsApp replies and your first ad. Coming soon.</p><form id="wait" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:auto"><label for="wn" style="position:absolute;left:-9999px">Email</label><input id="wn" type="email" required placeholder="Your email" style="flex:1;min-height:44px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px"><button class="btn" type="submit">Save my seat</button><p id="waitok" aria-live="polite" class="sample" style="width:100%;margin:0"></p></form></div></div>
-<div class="mcard"><img src="img/poster.jpg" alt="Own it poster"><div><h3 style="font-size:22px">Periscopers community</h3><p style="margin:0;color:var(--mu)">A small circle for founders who want to be seen further.</p><button class="btn ghost" type="button" data-p="community" style="margin-top:auto">Ask to join</button></div></div>
-</div></section>
-
-<div class="pad" style="padding-top:0">${freeBlock()}</div><footer class="pad" style="background:var(--dd);color:#fff"><div class="tread" style="margin:-28px calc(-1*clamp(16px,4vw,48px)) 24px"></div>
-<b style="font-family:F;font-size:34px">Own it.</b>
-${[['Explore',['Work','Library','Community','Academy']],['Start',['Discovery Session','Brand Identity','Quick Services','Start form']],['Company',['Founder','Careers','Journal','Podcast']],['Contact',['+234 707 000 0867','info@baselinksng.com','3rd floor, Prime Mall, Orchid Road, Lekki']]].map(([h,l])=>`<details class="acc"><summary>${h}</summary><p style="margin:10px 0 0;color:rgba(255,255,255,.75);line-height:2">${l.join('<br>')}</p></details>`).join('')}
-<p style="margin-top:18px;display:flex;gap:16px;flex-wrap:wrap">${[['Instagram','https://www.instagram.com/baselinksng'],['Facebook','https://facebook.com/baselinksng'],['TikTok','https://www.tiktok.com/@baselinksng'],['Pinterest','https://pin.it/7bFZprmLE'],['Behance','https://www.behance.net/balogunsamson'],['WhatsApp','https://wa.me/2347070000867']].map(([n,u])=>`<a href="${u}" style="color:var(--g)">${n}</a>`).join('')}</p>
-<p class="sample" style="color:rgba(255,255,255,.6)">Baselinks Business Consult · RC 1891105 · Nigeria</p></footer>`,
-work:()=>`${nav()}<section class="pan dark" style="padding-bottom:48px"><h2>The work.</h2><p class="sub acc">Every brand we have moved forward.</p></section>
-<section class="pad"><div class="wall">${WORKS.map(([i,c,w])=>`<div class="tile"><img src="img/${i}.jpg" alt="${c}: ${w}"><b>${c}<br><small class="sample">${w}</small></b></div>`).join('')}</div></section>${foot()}`,
-library:()=>`${nav()}<section class="pad"><h1 style="font-size:44px;color:var(--d)">Library</h1><p style="color:var(--mu)">One shelf for every book and handbook. Older copies are archived, never deleted.</p>
-<div class="card">${BOOKS.map(b=>`<div class="row"><span><b style="font-weight:400">${b.n}</b><br><small style="color:var(--mu)">${b.k}${b.arch?' · '+b.arch:''}</small></span><span class="pill ${b.s==='Live'?'ok':b.s==='Internal'?'':'warn'}">${b.s}</span></div>`).join('')}</div>
-<p class="sample" style="margin-top:8px">Internal books show only after a staff sign-in.</p>${freeBlock()}</section>${foot()}`,
-community:()=>`${nav()}<section class="pad"><h1 style="font-size:44px;color:var(--d)">Community</h1><div class="grid" style="margin-top:16px">
-<div class="card"><p class="lab">FOR FOUNDERS</p><h3 style="font-size:24px;margin:6px 0">Baselinks Community</h3><p style="margin:0 0 12px;color:var(--mu)">149 business owners already in. Lessons first, pitches last.</p><a class="btn" href="https://facebook.com/baselinksng">Join the group</a></div>
-<div class="card"><p class="lab">BY INVITATION</p><h3 style="font-size:24px;margin:6px 0">Periscopers</h3><p style="margin:0 0 12px;color:var(--mu)">A small circle for founders who want to be seen further. Ask to be considered.</p><button class="btn ghost" type="button" data-go="start">Ask to join</button></div>
-<div class="card"><p class="lab">EVERY WEEK</p><h3 style="font-size:24px;margin:6px 0">The Baselinks letter</h3><p style="margin:0 0 12px;color:var(--mu)">One lesson, one case study, one offer. Free book when you join.</p><button class="btn ghost" type="button" data-p="home">Get the book</button></div></div></section>${foot()}`,
-founder:()=>`${nav()}<section class="pad" style="display:flex;gap:28px;flex-wrap:wrap;align-items:center"><div style="flex:1 1 280px;aspect-ratio:4/5;border-radius:16px;background:var(--d);color:var(--g);display:flex;align-items:flex-end;padding:16px;max-width:380px">Founder photo</div>
-<div style="flex:2 1 320px"><p class="lab">THE FOUNDER</p><h1 style="font-size:40px;color:var(--d);margin:6px 0 12px">Samson Balogun</h1><p style="margin:0 0 12px">Brand consultant and creative director. Designing since 2009, trained in graphics and web design in Accra, and the Edge Awards' Outstanding Creative Visual Story Teller of the Year.</p><p style="margin:0 0 16px;color:var(--mu)">He built Baselinks to run without him in every room: a system, not a person.</p><a class="btn" href="https://www.behance.net/balogunsamson">See his portfolio</a></div></section>${foot()}`
-};
-
-/* ---------- start form ---------- */
-const Q=[
- {k:'who',q:'Which sounds most like you?',o:['I run a product business that is growing','I built something before and I am rebuilding','I sell a premium service on referrals','A past vendor locked me out of my own accounts','I run a fashion or lifestyle label']},
- {k:'pain',q:'Which line sounds like you?',o:['I am not sure what my business actually needs','I do not have a real brand identity yet','My look needs refreshing, not reinventing','I have no website, or mine is not working','My social media is quiet or inconsistent','I was hacked, or my accounts are scattered','I just need something small: a logo, flyer or print']},
- {k:'where',q:'Where are most of your clients?',o:['Nigeria','USA','UK','Dubai','Everywhere']},
- {k:'when',q:'When do you want this sorted?',o:['This month','In 1–3 months','I am just looking']}];
-const MAP=[
- ['not sure','Discovery Session','₦100,000','One conversation and we tell you exactly where to start.'],
- ['identity','Brand Identity','₦450,000','Logo, look and words that match the business you are becoming.'],
- ['refreshing','Visual Refresh','₦250,000','A refreshed look. The strategy underneath stays.'],
- ['website','Business Website','₦450,000','A mobile-ready site that represents you properly, UI/UX included.'],
- ['social','Growth & Marketing Retainer','₦1,300,000 / month','Social, growth and paid ads run together, every month.'],
- ['hacked','Cybersecurity & Recovery','₦250,000','Get every account back under your name, then lock it down.'],
- ['small','Quick Services','₦10,000','No consultation. Tell us what you need and we quote on WhatsApp.']];
-const REC=a=>{const p=a.pain||'';const m=MAP.find(x=>p.includes(x[0]))||MAP[0];const loc=(a.who||'').includes('locked')&&m[1]!=='Cybersecurity & Recovery';return{n:m[1],why:m[3]+(loc?' We also check your accounts are in your name first.':''),price:'From '+m[2]+' + 7.5% VAT for small businesses. Final price confirmed after a short call.'}};
-const start=()=>{const s=form.step,a=form.a;
- if(s<Q.length){const q=Q[s];return `<section class="pad" style="min-height:560px;display:flex;flex-direction:column;gap:18px;max-width:720px;margin:0 auto">
-<div style="display:flex;justify-content:space-between;align-items:center"><button class="btn ghost" type="button" data-back style="min-height:38px">${s?'Back':'Home'}</button><span class="sample">Step ${s+1} of ${Q.length+1}</span></div>
-<div style="height:6px;border-radius:9px;background:var(--mi)"><div style="height:6px;border-radius:9px;background:var(--t);width:${(s/(Q.length+1))*100}%"></div></div>
-<h1 style="font-size:clamp(28px,4vw,40px);color:var(--d)">${q.q}</h1>
-<div style="display:flex;flex-direction:column;gap:10px">${q.o.map(o=>`<button class="chip" type="button" data-ans="${esc(o)}" aria-pressed="${a[q.k]===o}">${o}</button>`).join('')}</div>
-${q.k==='where'&&a.where&&a.where!=='Nigeria'?`<p class="sample">We'll book your calls in your time zone. Lagos is ${tz(1)} now.</p>`:''}</section>`}
- const r=REC(a);return `<section class="pad" style="min-height:560px;max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
-<span class="sample">Step ${Q.length+1} of ${Q.length+1}</span>
-<p class="lab">WE RECOMMEND</p><h1 style="font-size:clamp(30px,4vw,44px);color:var(--d)">${r.n}</h1><p style="margin:0;font-size:18px">${r.why}</p><p style="margin:0;color:var(--mu)">${r.price}</p>
-<form id="lead" style="display:flex;flex-direction:column;gap:10px">
-<label for="ln">Your name</label><input id="ln" required style="min-height:44px;border:1px solid var(--li);border-radius:12px;padding:0 12px;font-size:16px">
-<label for="lw">WhatsApp number</label><input id="lw" required inputmode="tel" style="min-height:44px;border:1px solid var(--li);border-radius:12px;padding:0 12px;font-size:16px">
-<button class="btn" type="submit">Send, and Taya will reply within 2 working hours</button></form>
-<p id="leadok" aria-live="polite" style="margin:0;color:var(--t)"></p>
-<p class="sample">That's everything. No long forms: a strategist fills in the rest with you on the call.</p></section>`};
-
-/* ---------- hubs ---------- */
-const HUB={
-client:[
- ['My brand',()=>`${viewAs!==null?`<div style="background:var(--g);color:var(--d);border-radius:12px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><span>CEO card · you are seeing exactly what ${esc(CL().n)} sees</span><button class="btn" type="button" data-back-ceo style="min-height:36px">Back to CEO view</button></div>`:''}<p class="lab">${esc(CL().n).toUpperCase()} · ${esc(CL().t)}</p><h2 style="font-size:30px;color:var(--d);margin:6px 0 14px">Your brand, at a glance.</h2><div class="grid">
-<div class="card"><p class="lab">PROGRESS</p><p style="font-size:30px;margin:4px 0;color:var(--d)">${CL().p}%</p><div style="height:8px;border-radius:9px;background:var(--mi)"><div style="height:8px;border-radius:9px;background:var(--t);width:${CL().p}%"></div></div><p class="sample" style="margin-top:8px">Next: ${esc(CL().next)}</p></div>
-<div class="card"><p class="lab">BEFORE AND AFTER</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><div style="background:var(--mi);border-radius:10px;padding:12px;min-height:100px;color:var(--mu)">${esc(CL().b)}</div>${CL().img?`<img src="img/${CL().img}.jpg" alt="After: ${esc(CL().a)}" style="width:100%;height:100%;min-height:100px;object-fit:cover;border-radius:10px">`:`<div style="background:var(--d);color:#fff;border-radius:10px;padding:12px;min-height:100px">${esc(CL().a)}</div>`}</div></div>
-<div class="card"><p class="lab">YOUR CARD</p><h3 style="font-size:20px;margin:6px 0">Baselinks access card</h3><p style="margin:0 0 8px">Tap to open this page. Works with any email, no custom email needed.</p><span class="pill ok">Active</span></div><div class="card"><p class="lab">HAPPY WITH US?</p><h3 style="font-size:20px;margin:6px 0">One minute on Google helps us more than you know.</h3><a class="btn" href="${REVIEW}" target="_blank" rel="noopener" style="min-height:40px">Leave a review</a></div></div>${CL().demo?`<div class="card" style="margin-top:16px"><p class="lab">LIVE DEMO \u00b7 THE FAIRY POST GUEST PASS</p><p style="margin:6px 0 12px">Try it as a guest. Codes: ROSE-24 or LILY-57. DAISY-81 shows what a shared code looks like.</p><iframe src="fairy.html" title="The Fairy Post guest pass, live demo" style="display:block;margin:0 auto;width:min(100%,360px);height:640px;border:9px solid #111;border-radius:34px;background:#FBF6F9"></iframe></div>`:''}`],
- ['Payments',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Payments</h2><div class="card">
-<div class="row"><span>Deposit · 50%</span><span class="pill ok">Paid</span></div>
-<div class="row"><span>Balance · 50% · due 14 days before delivery</span><span class="pill warn">Due in 6 days</span></div>
-<div class="row"><span>Protect plan · monthly</span><span class="pill">Next: 1st</span></div></div>
-<div class="card" style="margin-top:12px"><p class="lab">HOW TO PAY</p><p style="margin:6px 0 0">Naira or dollars to Baselinks Business Consult. Details appear on your invoice. VAT shown on every line.</p></div>`],
- ['Calendar',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Calendar, in your time zone</h2>
-<div class="card" style="display:flex;gap:18px;flex-wrap:wrap;margin-bottom:12px">${[['Lagos',1],['Washington DC',-5],['London',0],['Dubai',4]].map(([c,o])=>`<span><b style="font-weight:400;font-size:22px;color:var(--d)">${tz(o)}</b><br><small class="sample">${c}</small></span>`).join('')}</div>
-<div class="card">${[['Thu','Website review call','4pm Lagos · 10am DC'],['Mon','Moodboard approval','any time'],['Fri','Launch film delivered','by 6pm Lagos']].map(([d,t,w])=>`<div class="row"><span><b style="font-weight:400">${t}</b><br><small class="sample">${w}</small></span><span class="pill">${d}</span></div>`).join('')}</div>`],
- ['Files',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Everything we made. Yours to keep.</h2><div class="grid">${SHOW.map(s=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><span>${s}</span><button class="btn ghost" type="button" style="min-height:38px">Open</button></div>`).join('')}</div>`]],
-staff:[
- ['Today',()=>{const c=store.get('clock',null);return `<p class="lab">BLS-0001 · RELATIONSHIP MANAGER · 5 ACCOUNTS</p><h2 style="font-size:30px;color:var(--d);margin:6px 0 14px">Good morning.</h2><div class="grid">
-<div class="card"><p class="lab">${c?'CLOCKED IN SINCE':'NOT CLOCKED IN'}</p><p style="font-size:40px;margin:6px 0;color:var(--d)">${c?esc(new Date(c).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})):'--:--'}</p><button class="btn ${c?'gold':''}" type="button" id="clk">${c?'Clock out':'Clock in'}</button></div>
-<div class="card"><p class="lab">THIS QUARTER · TARGET</p><p style="margin:6px 0">${fmt(3400000)} of ${fmt(5000000)} <span class="sample">(min ${fmt(3000000)})</span></p><div style="height:8px;border-radius:9px;background:var(--mi)"><div style="height:8px;border-radius:9px;background:var(--g);width:68%"></div></div><p class="sample" style="margin-top:8px">Minimum met: commission unlocked. Hit the full target for the quarterly bonus.</p></div>
-</div><div class="card" style="margin-top:14px"><p class="lab">MY 5 ACCOUNTS · WHAT IS DUE</p>${[['Queen · USA-based','Start form filled with her','Today','warn'],['D’Posh Events','12 posts scheduled for January','Scheduled','ok'],['Visions Opticals','THEO video delivered','Overdue','bad'],['Kedor Global','Next-layer offer sent','Fri','warn'],['Higher Study Nigeria','Monthly report','Delivered on time','ok']].map(([n,d,s,c])=>`<div class="row"><span>${n}<br><small class="sample">${d}</small></span><span class="pill ${c}">${s}</span></div>`).join('')}
-<p class="sample" style="margin-top:10px">You are measured on one thing: delivered by the promised date. How you get there is yours. Sketch only when the job needs it.</p></div>`}],
- ['This week',()=>`<p class="lab">WEEK OF 14 DECEMBER · NEXT REVIEW MON 21 DEC</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Replace every placeholder. December is busy.</h2><p style="margin:0 0 14px;color:var(--mu)">Each job is done when the file is in the library, approved, and live on the site.</p><div class="card">${JOBS.map(([j,o,d])=>`<div class="row"><span>${j}<br><small class="sample">${o}</small></span><span class="pill warn">${d}</span></div>`).join('')}</div>`],
- ['My hours',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Time record</h2>${logTable()}<p class="sample">Every clock in and out lands here and in the CEO view. Card taps will log the same way.</p>`],
- ['Holidays',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Coming up: prepare now.</h2><div class="grid">${nextHols().map(h=>`<div class="card"><p class="lab">IN ${h.days} DAYS</p><h3 style="font-size:22px;margin:6px 0">${h.n}</h3><p style="margin:0 0 10px;color:var(--mu)">Design, copy and offer for each brand, ready ${Math.min(14,h.days)} days before.</p><span class="pill ${h.days<15?'bad':h.days<40?'warn':''}">${h.days<15?'Late: start today':h.days<40?'Start this week':'Planned'}</span></div>`).join('')}</div>
-<p class="sample" style="margin-top:8px">Moving dates (Easter, Eid, Mother&#39;s Day) are added each year by the CEO.</p>`],
- ['Inbox',()=>`<p class="lab">DEVICE@BASELINKSNG.COM · BARNABAS · TRIAL TO MONTH 3</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Everything lands here first.</h2><p style="margin:0 0 14px;color:var(--mu)">Check it morning, midday and before you clock out. Pass each message to its owner the same day.</p><div class="card">${[['Client · Kedor Global','Website change request','Barnabas (web)','Passed'],['Lead · start form','Visual Refresh, SME, Lagos','Relationship Manager','Passed'],['Vendor · NFC card quote','Price for 5, 50, 500','Samson','Waiting'],['Google · new review','5 stars, Emmanuel Bakery','Relationship Manager','To pass'],['Domain renewal notice','dposhevents.com','Femi','To pass']].map(([f,m,o,st])=>`<div class="row"><span>${f}<br><small class="sample">${m} → ${o}</small></span><span class="pill ${st==='Passed'?'ok':st==='Waiting'?'warn':'bad'}">${st}</span></div>`).join('')}</div>
-<p class="sample" style="margin-top:8px">Rule: nothing sits unpassed overnight. Money, complaints and anything legal go to the CEO the same hour.</p>`],
- ['Old work',()=>`<p class="lab">BEFORE ARCHIVE · OLD DESIGNS</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Upload it. Then say it again, better.</h2><p style="margin:0 0 14px;color:var(--mu)">Every old design gets a client, a date and a redo plan in the client's own words. Nothing is deleted.</p>
-<div class="card"><label for="old" class="lab" style="display:block;margin-bottom:8px">ADD OLD DESIGNS</label><input id="old" type="file" accept="image/*" multiple style="min-height:44px;width:100%">
-<p class="sample" style="margin:8px 0 0">Prototype: pictures stay on this device only.</p></div>
-<div class="grid" id="oldgrid" style="margin-top:14px">${OLD.map((o,i)=>`<div class="card"><img src="${o.src}" alt="Old design: ${esc(o.n)}" style="width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px"><p style="margin:8px 0 4px">${esc(o.n)}</p><div style="display:flex;gap:6px;flex-wrap:wrap">${['Old brand','Redo planned','Redone'].map(st=>`<button type="button" class="chip" data-old="${i}" data-st="${st}" aria-pressed="${o.s===st}" style="min-height:36px;padding:4px 10px;font-size:13px">${st}</button>`).join('')}</div></div>`).join('')||'<p class="sample">No old designs yet.</p>'}</div>`],
- ['Rules',()=>`<p class="lab">LEVEL 2 TRAINING · WHAT WE NEVER DO</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 14px">Some things stay inside.</h2><div class="grid">${[
- ['Never say how','Do not name the tools, templates or AI behind the work. The client buys the result.'],
- ['Never share another client','No names, prices, files or stories from one client to another without the CEO.'],
- ['Never discuss money inside','Staff pay, balances, account numbers and costs stay internal. Payment details only appear on the invoice.'],
- ['Never discount','Only the CEO changes a price. Say: let me check with the team.'],
- ['Never promise a date you have not confirmed','Check the calendar first. A missed promise costs more than a late answer.'],
- ['Never use your own number or email','Clients reach Baselinks, not you. Use the shared lines.'],
- ['Never send source files before full payment','Previews carry a watermark until the balance clears.'],
- ['Never write passwords in chats or docs','Use the password manager. If you see one written down, tell the CEO.'],
- ['Never argue in public','A complaint goes to the complaints email the same hour. Reply calmly, once, then hand over.']].map(([a,b])=>`<div class="card"><h3 style="font-size:20px">${a}</h3><p style="margin:6px 0 0;color:var(--mu)">${b}</p></div>`).join('')}</div>
-<p class="sample" style="margin-top:8px">Break one: a warning. Break it twice: the CEO decides.</p>`],
- ['Rewards',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">What you earn for staying and delivering.</h2><div class="card">${[['Every quarter','Target met: [QUARTERLY BONUS]'],['3 months','Confirmed in role'],['6 months','[6-MONTH REWARD]'],['1 year','[1-YEAR REWARD] and a step up']].map(([a,b])=>`<div class="row"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`]],
-ceo:[
- ['Home',()=>{const done=store.get('moves',[]);return `<p class="lab">WEEK OF 14 DEC \u00b7 REVIEW MON 21 DEC</p><h2 style="font-size:30px;color:var(--d);margin:6px 0 6px">Three moves this week.</h2><p style="margin:0 0 14px;color:var(--mu)">Everything else waits. Tick a move when it is done: your week is tracked too.</p>
-<div class="grid">${MOVES.map((m,i)=>`<button type="button" class="card" data-move="${i}" aria-pressed="${done.includes(i)}" style="text-align:left;cursor:pointer;border:2px solid ${done.includes(i)?'var(--t)':'transparent'}"><p class="lab">${i+1} \u00b7 ${m[0]}</p><h3 style="font-size:20px;margin:6px 0">${m[1]}</h3><small class="sample">${m[2]}</small><p style="margin:10px 0 0;color:${done.includes(i)?'var(--t)':'var(--mu)'}">${done.includes(i)?'\u2713 Done':'Tap when done'}</p></button>`).join('')}</div>
-<p class="lab" style="margin-top:22px">FOLLOW UP</p><div class="card">`+`
-<div class="row"><span><b style="font-weight:400">Visions Opticals · THEO video paid, not yet delivered</b><br><small class="sample">Premium client. Call them today and set a delivery date.</small></span><span class="pill bad">Urgent</span></div>
-<div class="row"><span><b style="font-weight:400">Balance overdue 3 days · sample client</b><br><small class="sample">RM reminded twice. Your call next.</small></span><span class="pill bad">Overdue</span></div>
-<div class="row"><span><b style="font-weight:400">Queen · start form not sent</b><br><small class="sample">USA-based Nigerian client, RM handling.</small></span><span class="pill warn">Today</span></div>
-<div class="row"><span><b style="font-weight:400">UBA domiciliary account · follow-up</b><br><small class="sample">Email drafted, waiting for you to send.</small></span><span class="pill warn">This week</span></div>
-<div class="row"><span><b style="font-weight:400">Offer the Client Journey Handbook</b><br><small class="sample">Shows here when a service-business client reaches Hand Over. 2 clients due this week.</small></span><span class="pill">Book</span></div>
-<div class="row"><span><b style="font-weight:400">Christmas campaign</b><br><small class="sample">${nextHols().find(h=>h.n==='Christmas').days} days away.</small></span><span class="pill warn">Prepare</span></div></div><p class="sample" style="margin-top:14px">Team logins, hours and pay sit in Team and Time log. Open them when you want them.</p>`}],
- ['Money',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Goals</h2><div class="grid">${[['This week',[640000,1000000]],['This month',[2900000,4000000]],['This quarter',[7100000,12000000]]].map(([l,[a,b]])=>`<div class="card"><p class="lab">${l.toUpperCase()}</p><p style="margin:6px 0">${fmt(a)} of ${fmt(b)}</p><div style="height:8px;border-radius:9px;background:var(--mi)"><div style="height:8px;border-radius:9px;background:var(--t);width:${Math.round(a/b*100)}%"></div></div></div>`).join('')}</div>
-<div class="card" style="margin-top:12px"><p class="lab">WHERE MONEY GOES</p><div class="row"><span>Big projects and USD advances</span><span>UBA (Baselinks)</span></div><div class="row"><span>Under ₦500k, online spend</span><span>Providus (Baselinks)</span></div><div class="row"><span>Every project</span><span>50% deposit first</span></div></div>
-<p class="sample" style="margin-top:8px">Targets are sample figures. No balances or account numbers ever show here.</p>`],
- ['Team',()=>{const T=[['Relationship Manager','5 accounts min · follow-up after every contact',200000,'Commission on received money'],['Femi · Tech Lead','Platform build, 5 milestones',100000,'Rises to ₦200,000 when all 5 milestones pass'],['Barnabas · Tech & Design','5 websites, helps interns, runs device@baselinksng.com',50000,'Review at 3 months'],['Daniel · Designer (invited)','Sketches logos and Wara pieces, 5 accounts',null,'Pay to confirm']];const tot=T.reduce((a,t)=>a+(t[2]||0),0);return `<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Who is doing what.</h2><div class="card">${T.map(([n,a,p,r])=>`<div class="row"><span>${n}<br><small class="sample">${a} · ${r}</small></span><span>${p?fmt(p):'TBC'}</span></div>`).join('')}<div class="row"><span><b style="font-weight:400">Monthly pay so far</b></span><b style="font-weight:400;color:var(--d)">${fmt(tot)} + Daniel</b></div></div>
-<div class="card" style="margin-top:12px"><p class="lab">FEMI'S 5 MILESTONES TO ₦200,000</p>${['Phone fix and start form live','Client hub with payment alarm','Team hub: clock in, accounts, targets','CEO alerts and goals','NFC card tokens working'].map((m,i)=>`<div class="row"><span>${i+1}. ${m}</span><span class="pill">Not started</span></div>`).join('')}<p class="sample" style="margin-top:8px">Each one counts only when you have tested it yourself.</p></div>
-<p class="sample" style="margin-top:8px">Pay shows only in the CEO view.</p>`}],
- ['Grow',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:6px">No job ends at handover.</h2><p style="margin:0 0 14px;color:var(--mu)">Every finished job gets a next-layer offer within 7 days. The RM owns it.</p><div class="card">${[['Emmanuel Bakery','Rebrand done','Product & Marketing Design Retainer','To offer'],['Lyxglow Skincare','Logo redone','Product & Marketing Design (packaging)','To offer'],['Larjib Nigeria','Logo revamp','Stationery + Business Website','To offer'],['D’Posh Events','Brand + content','Guest Journey, website, NFC cards','In progress'],['Kedor Global','Signage + website','Infrastructure & Support Retainer','Offered'],['Soul Pot','Brand kit','E-commerce for the US market','To offer']].map(([c,d,n,s])=>`<div class="row"><span>${c}<br><small class="sample">${d} → next: ${n}</small></span><span class="pill ${s==='In progress'?'ok':s==='Offered'?'warn':''}">${s}</span></div>`).join('')}</div>
-<h2 style="font-size:24px;color:var(--d);margin:22px 0 10px">Where each client sits</h2><p style="margin:0 0 12px;color:var(--mu)">Placed by what they have done with us, not by who they are.</p><div class="grid">${[['First job','One project done','Offer the next layer'],['Returning','Two or more projects','Offer a retainer'],['Retainer','Paying monthly','Quarterly review, add a service'],['Partner','Across everything','Perks, first access, referral rewards']].map(([a,b,c])=>`<div class="card"><h3 style="font-size:20px">${a}</h3><p style="margin:6px 0 0;color:var(--mu)">${b}</p><p class="sample" style="margin:6px 0 0">${c}</p></div>`).join('')}</div>
-<p class="sample" style="margin-top:8px">Size level (SME, Growth, Corporate) sets the price. Stage sets the next offer.</p>`],
- ['Time log',()=>`<p class="lab">EVERYONE · CLOCK IN AND OUT</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 14px">Who worked, when, for how long.</h2>${logTable()}`],
- ['My card',()=>{const card=CARDS[cardSel],m=store.get('mode_'+card.id,card.def),M=MODES.find(x=>x.k===m)||MODES[0];return `<p class="lab">YOUR TAP + HUB CARDS · ONLY YOU SEE THIS</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Choose what a tap shows.</h2><p style="margin:0 0 14px;color:var(--mu)">The card never changes. Where it points does. Switch any time: the next tap follows.</p>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${CARDS.map((c,i)=>`<button type="button" class="chip" data-cardsel="${i}" aria-pressed="${i===cardSel}">${c.name}</button>`).join('')}</div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start">
-<div class="card"><p class="lab">${card.id} · WHAT PEOPLE SEE</p>${MODES.map(x=>`<button type="button" class="chip" data-mode="${x.k}" aria-pressed="${x.k===m}" style="display:block;width:100%;margin-top:8px;border-radius:12px"><b style="font-weight:400">${x.n}</b><br><small class="sample">${x.d}</small></button>`).join('')}
-<p class="sample" style="margin-top:12px">When you tap your own card on your phone, it always opens this hub.</p></div>
-<div style="margin:0 auto;width:min(100%,300px);border:9px solid #111;border-radius:34px;overflow:hidden;background:${card.bg};color:${card.fg};min-height:520px;display:flex;flex-direction:column">
-<div style="padding:22px 20px 14px;text-align:center"><div style="font-family:${card.font};font-size:22px;letter-spacing:.02em">${card.logo}</div><p style="margin:16px 0 4px;font-size:12px;opacity:.7;letter-spacing:.2em">A TAP SHOWS</p><h3 style="font-family:${card.font};font-size:26px;margin:0">${M.title(card)}</h3></div>
-<div style="background:#fff;color:#14302B;flex:1;border-radius:22px 22px 0 0;padding:18px;display:flex;flex-direction:column;gap:10px">${M.body(card)}</div></div></div>
-<div class="card" style="margin-top:16px"><p class="lab">TAPS THIS WEEK · SAMPLE</p><div class="row"><span>${card.id}</span><span>23 taps · 9 saved your contact · 4 booked</span></div></div>`}],
- ['Fix list',()=>`<p class="lab">ONLY YOU SEE THIS · EVERY FIX HAS AN OWNER</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 14px">What is wrong, and who fixes it.</h2><div class="card">${FIXES.map((f,i)=>{const d=store.get('fix',[]).includes(i);return `<div class="row"><span><b style="font-weight:400">${f[0]}</b><br><small class="sample">${f[1]}</small></span><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><span class="pill">${f[2]}</span><button class="chip" type="button" data-fix="${i}" aria-pressed="${d}" style="min-height:36px">${d?'Done':'Mark done'}</button></span></div>`}).join('')}</div>
-<p class="lab" style="margin-top:22px">PULLED FROM THE PUBLIC SITE · KEPT HERE</p><div class="card"><div class="row"><span><b style="font-weight:400">Digital skills in 2027</b><br><small class="sample">Title says 2027, link says 2025. Hidden until Content rewrites it.</small></span><span class="pill warn">Hidden</span></div><div class="row"><span><b style="font-weight:400">In its place: Own it. Seven things every business must own</b><br><small class="sample">Built from the free checklist. Ends with the download and the review link.</small></span><span class="pill ok">Public</span></div></div>`],
- ['Sites',()=>`<p class="lab">ONLY YOU SEE ALL THREE · THE PUBLIC SEES ONE</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Three samples. One live.</h2><p style="margin:0 0 14px;color:var(--mu)">Website A is what the public sees. B and the founder site stay here until you choose.</p><div class="grid">${[['site','Website A · Own It','Live on the front','ok','img/hero.jpg'],['siteb','Website B · rule-breaker','Sample','warn','img/poster.jpg'],['iamsam','sambalogun.com · founder','Sample','warn','img/kitbl.jpg']].map(([d,n,st,c,im])=>`<div class="card" style="padding:0;overflow:hidden"><img src="${im}" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block"><div style="padding:14px 16px"><span class="pill ${c}">${st}</span><h3 style="font-size:20px;margin:8px 0 10px">${n}</h3><button class="btn" type="button" data-sitego="${d}" style="min-height:40px">Open</button></div></div>`).join('')}</div>
-<p class="lab" style="margin-top:22px">BRAND AND CLIENT SITES</p><div class="grid"><div class="card"><span class="pill">Brand</span><h3 style="font-size:20px;margin:8px 0 10px">BaseDirect</h3><button class="btn ghost" type="button" data-sitego="bd" style="min-height:40px">Open</button></div><div class="card"><span class="pill ok">Ready to go live</span><h3 style="font-size:20px;margin:8px 0 10px">D\u2019Posh Events</h3><a class="btn ghost" href="dposh.html" target="_blank" rel="noopener" style="min-height:40px">Open</a></div></div>`],
- ['Community',()=>{const L=store.get('list',[]);return `<p class="lab">EMAIL LIST · GROWS FROM EVERY FREE DOWNLOAD</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 14px"><span style="font-family:V">${L.length}</span> ${L.length===1?'person':'people'} so far.</h2><div class="card">${L.length?L.map(r=>`<div class="row"><span>${esc(r.n)}<br><small class="sample">${esc(r.e)} \u00b7 ${esc(r.w)}</small></span><span class="pill">${esc(r.what)}</span></div>`).join(''):'<p class="sample" style="margin:0">Nobody yet. Try a free download on the website and come back.</p>'}</div><p class="sample" style="margin-top:12px">Live: every sign-up also goes to MailerLite and gets the welcome email.</p>`}],
- ['Access',()=>{const C=codesNow(),inv={};Object.entries(C).forEach(([k,v])=>inv[v]=k);return `<p class="lab">ONLY YOU SEE THIS</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Who can get in.</h2><p style="margin:0 0 14px;color:var(--mu)">Change any code here. The old one stops working at once.</p><div class="grid">${[['ceo','You \u00b7 CEO'],['staff','Team \u00b7 Relationship Manager'],['client:0','D\u2019Posh Events'],['client:5','The Fairy Post \u00b7 Ike family']].map(([r,n])=>`<form class="card" data-chg data-role="${r}"><p class="lab">${n}</p><p style="font-size:22px;margin:4px 0 10px;color:var(--d);letter-spacing:.08em">${inv[r]||'none'}</p><label style="font-size:13px">New code<input style="width:100%;min-height:44px;border-radius:10px;border:1px solid var(--li);padding:0 12px;font-size:16px;margin-top:6px;text-transform:uppercase"></label><button class="btn" type="submit" style="margin-top:10px;width:100%">Change code</button><p class="msg sample" role="alert" style="margin:6px 0 0"></p></form>`).join('')}</div>`}],
- ['Logo bank',()=>`<p class="lab">ONLY YOU SEE THIS · NOTHING WASTED</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">Four marks. Four jobs.</h2><p style="margin:0 0 14px;color:var(--mu)">BaseDirect Round 3. One is in use, one is planned, two wait for the right product.</p><div class="grid">${[['pass','The Pass','In use','BaseDirect. The B is the ticket. Lime signal colour, chosen Dec 2026.','ok'],['directd','The Direct D','Planned','Profiler. The corner is a scan frame: "scan for more info" on products.',''],['door','The Door','Spare','Suggested: the sign-in icon for every client and staff hub. A solid base, an open door.','warn'],['seal','The Seal','Spare','Suggested: Guest Book and the Prestige tier. A hand stamp, wax seal and sticker at the door.','warn']].map(([f,n,st,d,c])=>`<div class="card" style="padding:0;overflow:hidden"><img src="img/logo_${f}.jpg" alt="${n} logo concept" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block"><div style="padding:14px 16px"><span class="pill ${c}">${st}</span><h3 style="font-size:20px;margin:8px 0 4px">${n}</h3><small class="sample">${d}</small></div></div>`).join('')}</div>`],
- ['See as client',()=>`<p class="lab">YOUR CARD · TWO PAIRS OF EYES</p><h2 style="font-size:28px;color:var(--d);margin:6px 0 6px">See what each client sees.</h2><p style="margin:0 0 14px;color:var(--mu)">Tap a client to open their hub exactly as they see it. Your Baselinks view stays one tap away.</p><div class="grid">${CLIENTS.map((c,i)=>`<button type="button" class="card" data-viewas="${i}" style="text-align:left;cursor:pointer;font:inherit;color:inherit">${c.img?`<img src="img/${c.img}.jpg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:10px">`:''}<span class="pill ${c.t==='Partner'||c.t==='Premium'?'ok':''}">${c.t}</span><h3 style="font-size:20px;margin:8px 0 2px">${esc(c.n)}</h3><span class="sample">${c.p}% · next: ${esc(c.next)}</span></button>`).join('')}</div>`],
- ['Clients',()=>`<h2 style="font-size:28px;color:var(--d);margin-bottom:12px">Client portals</h2><div class="card" style="margin-bottom:16px">${[["D’Posh Events","D’Posh, Soul Pot, The Blush Bubble","Partner"],["Samson Balogun / Yomi Balogun","Personal brand, one domain","Own"],["Visions Opticals","THEO campaign","Premium"]].map(([n,b,t])=>`<div class="row"><span>${n}<br><small class="sample">${b} · sees only their own brands</small></span><span class="pill ${t==='Partner'?'ok':''}">${t}</span></div>`).join('')}</div>
-<h2 style="font-size:24px;color:var(--d);margin-bottom:12px">Clients by avatar</h2><div class="grid">${AV.map(a=>`<div class="card"><span class="pill ${a.t==='Premium'?'ok':''}">${a.t}</span><h3 style="font-size:20px;margin:8px 0 0">${a.n}</h3></div>`).join('')}</div>`]]};
-const CODE0={'SET-ON-SERVER':'ceo','BLS-0001':'staff','POSH-2026':'client:0','IKE-FAIRY':'client:5'};
-const codesNow=()=>store.get('codes',CODE0);let me=null;
-const login=()=>`<section class="pad" style="background:var(--d);color:#fff;min-height:600px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px">
-<svg class="tyre" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><g>${Array.from({length:28},(_,i)=>`<rect x="56" y="2" width="8" height="15" rx="2" fill="#C9AB4C" opacity="${.45+.55*(i%2)}" transform="rotate(${i*360/28} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="40" fill="#00332E" stroke="#C9AB4C" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<rect x="58" y="24" width="4" height="36" rx="2" fill="#8FB8AE" transform="rotate(${a} 60 60)"/>`).join('')}<circle cx="60" cy="60" r="8" fill="#C9AB4C"/></g></svg><h1 style="font-size:32px">Own it.</h1><p style="margin:-8px 0 0;opacity:.75">Tap your card, or sign in.</p>
-<button class="btn gold" type="button" id="tapceo" style="width:100%;max-width:340px">Simulate my card tap</button>
-<form id="lg" style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px"><label for="code" style="font-size:14px">Access code</label><input id="code" required style="min-height:48px;border-radius:12px;border:0;padding:0 14px;font-size:16px"><button class="btn gold" type="submit">Open</button>
-<p id="lgerr" role="alert" style="font-size:13px;color:var(--g);margin:0"></p></form></section>`;
-const hub=(r)=>{const v=HUB[r];return `<header style="background:var(--d);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px"><span style="display:flex;gap:8px;align-items:center"><img src="mark-white.png" alt="" style="height:24px"><b style="font-family:F">${{client:'Client',staff:'Team',ceo:'CEO'}[r]} hub</b></span><button class="btn gold" type="button" data-out style="min-height:36px">Sign out</button></header>
-${dev==='app'?'':`<nav style="display:flex;gap:6px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid var(--li)">${v.map((t,i)=>`<button class="chip" type="button" data-tab="${i}" aria-pressed="${i===tab}" style="min-height:38px;padding:4px 14px;flex:none">${t[0]}</button>`).join('')}</nav>`}
-<main class="pad" style="padding-bottom:${dev==='app'?'90px':'28px'}">${v[tab][1]()}</main>
-${dev==='app'?`<nav style="position:sticky;bottom:0;display:grid;grid-template-columns:repeat(${v.length},1fr);background:#fff;border-top:1px solid var(--li)">${v.map((t,i)=>`<button type="button" data-tab="${i}" style="min-height:58px;border:0;background:none;cursor:pointer;font-size:12px;color:${i===tab?'var(--t)':'var(--mu)'};border-top:3px solid ${i===tab?'var(--t)':'transparent'}">${t[0]}</button>`).join('')}</nav>`:''}`};
-
-let OLD=[], viewAs=null, cardSel=0;
-const SEEDLOG=[{who:'Yomi Balogun · CEO',day:'Mon 14 Dec 2026',in:'02:16',out:'04:02',hrs:'1h 46m',src:'Out: lock-screen photo at 04:02. In: first instruction of the session.'}];
-const hm=t=>new Date(t).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-const dur=(a,b)=>{const m=Math.round((b-a)/6e4);return Math.floor(m/60)+'h '+(m%60)+'m'};
-const logRows=()=>[...store.get('log',[]).map(r=>({who:r.who,day:new Date(r.out).toDateString(),in:hm(r.inn),out:hm(r.out),hrs:dur(r.inn,r.out),src:r.src})),...SEEDLOG];
-const logTable=()=>`<div class="card" style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px;min-width:560px"><tr style="text-align:left;color:var(--mu)"><th style="padding:8px">Who</th><th>Day</th><th>In</th><th>Out</th><th>Hours</th><th>Proof</th></tr>${logRows().map(r=>`<tr style="border-top:1px solid var(--li)"><td style="padding:10px 8px">${esc(r.who)}</td><td>${esc(r.day)}</td><td>${r.in}</td><td>${r.out}</td><td><b style="font-weight:400;color:var(--d)">${r.hrs}</b></td><td class="sample">${esc(r.src)}</td></tr>`).join('')}</table></div>`;
-const JOBS=[
- ['Replace every screenshot crop on the Work wall with original files or fresh redesigns','Senior designer','Fri 18 Dec'],
- ['Christmas and New Year campaign: 1 poster, 5-slide carousel, 1 reel cover, captions','Daniel + intern','Wed 16 Dec'],
- ['December offer set: Brand Identity, Visual Refresh, Quick Services (cards, flyers, gifts)','Project designer','Thu 17 Dec'],
- ['Corporate end-of-year pack: branded gifts, greeting cards, 2027 calendars','Senior designer','Fri 18 Dec'],
- ['Event season: D\u2019Posh and BaseDirect promo set, passes, signage','Project designer','Fri 18 Dec'],
- ['Founder photos for iamsambalogun: original files, no lock-screen overlay','Yomi to send','Tue 15 Dec'],
- ['Trip clips: Kigali, Dubai, Accra, Nairobi, cut to 15 seconds each','Basio Studio','Sat 19 Dec'],
- ['BaseDirect logo (The Pass) and D\u2019Posh master logo files into the library','Yomi to send','Tue 15 Dec']];
-const CARDS=[
- {id:'BL · 001',name:'Baselinks card',def:'profile',bg:'#004C45',fg:'#fff',font:'F',logo:'Baselinks',who:'Yomi Balogun S.',role:'CEO & Creative Director, Baselinks',site:'baselinksng.com',wa:'2347070000867',vc:{org:'Baselinks Business Consult',title:'CEO & Creative Director',tel:[['WORK','+2347070000867'],['CELL','+2347085379979']],email:'samson@baselinksng.com',url:'https://baselinksng.com',adr:'3rd floor, Prime Mall, Orchid Road;Lekki;Lagos;;Nigeria'}},
- {id:'IS · 001',name:'IAMSAM card',def:'contact',bg:'#111',fg:'#fff',font:'Impact,Anton,F',logo:'IAM<span style="color:#D7261E">SAM</span>',who:'Yomi Balogun S.',role:'Brand Consultant & Creative Director',site:'sambalogun.com',wa:'2347085379979',vc:{org:'IAMSAM',title:'Brand Consultant & Creative Director',tel:[['CELL','+2347085379979']],email:'',url:'https://sambalogun.com',adr:';Lekki;Lagos;;Nigeria'}}];
-const vcard=c=>['BEGIN:VCARD','VERSION:3.0','N:Balogun;Yomi;Samson;;','FN:Yomi Balogun S.','ORG:'+c.vc.org,'TITLE:'+c.vc.title,...c.vc.tel.map(([t,n])=>`TEL;TYPE=${t}:${n}`),c.vc.email?'EMAIL;TYPE=WORK:'+c.vc.email:'','URL:'+c.vc.url,'ADR;TYPE=WORK:;;'+c.vc.adr,'NOTE:Saved with one tap from my card.','END:VCARD'].filter(Boolean).join('\r\n');
-const saveBtn=c=>`<button type="button" class="btn" data-vcf="${CARDS.indexOf(c)}" style="background:#111;color:#fff">Save contact · one tap</button>`;
-let DL=null;try{window.claude&&window.claude.use&&window.claude.use('downloads').then(d=>{DL=d}).catch(()=>{})}catch(e){}
-const row=(a,b)=>`<div style="border:1px solid #D5E2DE;border-radius:12px;padding:10px 12px"><b style="font-weight:400">${a}</b><br><small style="color:#5B6E69">${b}</small></div>`;
-const MODES=[
- {k:'contact',n:'Save my contact',d:'Phone saves your details in one tap.',title:c=>c.who,body:c=>`<p style="margin:0;color:#5B6E69">${c.role}</p>${saveBtn(c)}<p style="margin:0;font-size:12px;color:#5B6E69">Name, numbers, email, website and address fill in by themselves. One confirm and it is saved.</p>${row('WhatsApp','wa.me/'+c.wa)}`},
- {k:'profile',n:'My profile',d:'Bio, links and socials.',title:c=>c.who,body:c=>`<p style="margin:0">${c.role}</p>${saveBtn(c)}${row('Website',c.site)}${row('Instagram · LinkedIn · Behance','All links in one place')}`},
- {k:'book',n:'Book a call',d:'Opens your calendar in their time zone.',title:c=>'Book 30 minutes',body:c=>`<p style="margin:0;color:#5B6E69">Times shown in the visitor's time zone.</p>${['Tue · 10:00','Wed · 14:00','Thu · 16:30'].map(t=>row(t,'Free Brand Call')).join('')}`},
- {k:'work',n:'Show my work',d:'Case studies, best first.',title:c=>'The work',body:c=>`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${['psaltry','alero','purijoy','dd'].map(i=>`<img src="img/${i}.jpg" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px">`).join('')}</div>`},
- {k:'event',n:'Event mode',d:'Tonight only: one message and one action.',title:c=>'Great to meet you',body:c=>`<p style="margin:0">Glad we met tonight. Here is the one thing I promised to send.</p>${saveBtn(c)}${row('Free book: The Cost of Inaction','Download')}`}];
-const MOVES=[['CEO','Approve the Level Two pack and send it to Tech','Your sign-off unlocks the week.'],['Creative Director','Sign off the Fairy Post pass with Mr Richard','First client live on the access system.'],['Strategy','Open the first department emails','tech@, care@, accounts@, noreply@ and D\u2019Posh rsvp@.']];
-const CLIENTS=[
- {n:"D\u2019Posh Events",t:'Partner',p:60,next:'website review, Thursday',b:'Old logo, no website, invite page on the home page',a:'New identity, two cards, portal',img:'dcards'},
- {n:'Psaltry International',t:'Premium',p:100,next:'case study approval',b:'2005 logo, scattered packaging',a:'Logo evolution and shelf-ready packs',img:'psaltry'},
- {n:'Alero Foods',t:'Standard',p:100,next:'next-layer offer: Product & Marketing Retainer',b:'Plain van, no system',a:'Fleet that sells on every street',img:'alero'},
- {n:'Visions Opticals',t:'Premium',p:85,next:'THEO video delivery date',b:'Activation footage unedited',a:'THEO campaign film',img:null},
- {n:'Sample client',t:'Standard',p:72,next:'website review, Thursday',b:'Phone photos, no site',a:'Launch film, site live',img:null},
- {n:'The Fairy Post \u00b7 Ike family',t:'Premium',p:80,next:'guest list and codes, Fri 18 Dec',b:'Paper invites, anyone could walk in',a:'Animated invite, one pass per guest',img:null,demo:1}];
-CLIENTS[0].demo=1;
-const CL=()=>viewAs!==null?CLIENTS[viewAs]:me!==null?CLIENTS[me]:CLIENTS[4];
-document.addEventListener('input',e=>{if(e.target.id==='bname'){const v=e.target.value.trim();$('#bn').textContent=v||'Your Brand'}});
-document.addEventListener('change',e=>{if(e.target.id!=='old')return;const fs=[...e.target.files];let left=fs.length;fs.forEach(f=>{const r=new FileReader();r.onload=()=>{OLD.push({n:f.name.replace(/\.[^.]+$/,''),src:r.result,s:'Old brand'});if(--left===0)render()};r.readAsDataURL(f)})});
-/* ---------- Taya chat ---------- */
-let chatOpen=false, chatLog=[];
-const ANS={menu:'Here are our packages, each with VAT shown: Discovery Session from ₦100,000, Brand Identity from ₦450,000, and Quick Services from ₦10,000. Want me to find your starting point?',audit:'The 5C Brand Audit is free and takes about 8 minutes. It scores your brand on Clarity, Consistency, Credibility, Connection and Conversion.',book:'Happy to set up a free 30-minute Brand Call. Which day suits you this week? A strategist will confirm on WhatsApp.'};
-const chat=()=>`<div style="position:sticky;bottom:0;display:flex;justify-content:flex-end;padding:0 16px 16px;pointer-events:none">
-${chatOpen?`<div role="dialog" aria-label="Chat with Taya" style="pointer-events:auto;width:min(340px,100%);background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,40,35,.25);overflow:hidden">
-<div style="background:var(--d);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center"><span>Taya · Baselinks client care</span><button type="button" data-chat="close" aria-label="Close chat" style="min-width:44px;min-height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer">×</button></div>
-<div style="padding:14px;display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto" aria-live="polite">
-<p style="margin:0;background:var(--mi);padding:10px 12px;border-radius:12px">Hi, I'm Taya from Baselinks. How can we help today?</p>
-${chatLog.map(([w,t])=>`<p style="margin:0;padding:10px 12px;border-radius:12px;${w==='me'?'background:var(--t);color:#fff;align-self:flex-end':'background:var(--mi)'}">${esc(t)}</p>`).join('')}</div>
-<div style="display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px">${[['menu','Services and prices'],['audit','Free brand audit'],['book','Speak to a strategist']].map(([k,l])=>`<button class="chip" type="button" data-q="${k}" style="min-height:40px;padding:6px 12px;font-size:14px">${l}</button>`).join('')}<a class="btn" href="https://wa.me/2347070000867" style="width:100%;margin-top:4px">Continue on WhatsApp</a></div></div>`
-:`<button class="btn gold" type="button" data-chat="open" style="pointer-events:auto;border-radius:999px;box-shadow:0 8px 24px rgba(0,40,35,.25)">Chat with Taya</button>`}</div>`;
-
-/* ---------- render ---------- */
-const DOORS=[['site','Website'],['start','Start form'],['login','Sign in']];
-function render(){
- $('#doors').innerHTML=DOORS.map(([d,l])=>`<button type="button" data-door="${d}" aria-pressed="${door===d||(d==="login"&&!!HUB[door])}">${l}</button>`).join('');
- const el=$('#dev');el.className='dev'+(dev==='m'?' m':dev==='app'?' app':'');
- let h='';
- if(door==='site')h=SITE[page]()+chat();else if(door==='siteb')h=SITE.siteb()+chat();else if(door==='iamsam')h=SITE.iamsam();else if(door==='bd')h=SITE.bd();else if(door==='start')h=start();else if(door==='login')h=login();else h=hub(door);
- $('#screen').innerHTML=h;
- document.querySelectorAll('.cnt').forEach(el=>{const to=+el.dataset.to;const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){io.disconnect();let t0=null;const st=ts=>{t0=t0||ts;const k=Math.min(1,(ts-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}});io.observe(el)});
-}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button,a');if(!b)return;
- if(b.dataset.dev){dev=b.dataset.dev;document.querySelectorAll('[data-dev]').forEach(x=>x.setAttribute('aria-pressed',x===b));render();return}
- if(b.dataset.door){e.preventDefault();door=b.dataset.door;page='home';tab=0;if(door==='start')form={step:0,a:{}};render();scrollTo(0,0);return}
- if(b.dataset.p){e.preventDefault();door='site';page=b.dataset.p;render();scrollTo(0,0);return}
- if(b.dataset.go==='start'){door='start';form={step:0,a:{}};render();scrollTo(0,0);return}
- if(b.dataset.ans!==undefined){form.a[Q[form.step].k]=b.dataset.ans;form.step++;render();return}
- if(b.hasAttribute('data-back')){if(form.step)form.step--;else{door='site';page='home'}render();return}
- if(b.dataset.tab!==undefined){tab=+b.dataset.tab;render();return}
- if(b.hasAttribute('data-out')){viewAs=null;door='login';tab=0;render();return}
- if(b.dataset.vcf!==undefined){const c=CARDS[+b.dataset.vcf];if(DL){DL.save({filename:'Yomi-Balogun.vcf',data:vcard(c)}).catch(()=>{})}else{const l=document.createElement('a');l.href='data:text/vcard;charset=utf-8,'+encodeURIComponent(vcard(c));l.download='Yomi-Balogun.vcf';l.click()}return}
- if(b.dataset.cardsel!==undefined){cardSel=+b.dataset.cardsel;render();return}
- if(b.dataset.mode){store.set('mode_'+CARDS[cardSel].id,b.dataset.mode);render();return}
- if(b.dataset.viewas!==undefined){viewAs=+b.dataset.viewas;door='client';tab=0;render();scrollTo(0,0);return}
- if(b.hasAttribute('data-back-ceo')){viewAs=null;door='ceo';tab=0;render();scrollTo(0,0);return}
- if(b.dataset.old!==undefined){OLD[+b.dataset.old].s=b.dataset.st;render();return}
- if(b.dataset.chat){chatOpen=b.dataset.chat==='open';render();return}
- if(b.dataset.q){chatLog.push(['me',b.textContent],['taya',ANS[b.dataset.q]]);render();return}
- if(b.dataset.move!==undefined){const d=store.get('moves',[]),i=+b.dataset.move;store.set('moves',d.includes(i)?d.filter(x=>x!==i):[...d,i]);render();return}
- if(b.dataset.fix!==undefined){const d=store.get('fix',[]),i=+b.dataset.fix;store.set('fix',d.includes(i)?d.filter(x=>x!==i):[...d,i]);render();return}
- if(b.dataset.free!==undefined){gate=+b.dataset.free;got=null;render();setTimeout(()=>{const g=$('#gate');g&&g.scrollIntoView({behavior:'smooth',block:'center'})},50);return}
- if(b.dataset.sitego){door=b.dataset.sitego;page='home';tab=0;render();scrollTo(0,0);return}
- if(b.id==='tapceo'){me=null;door='ceo';tab=0;render();scrollTo(0,0);return}
- if(b.id==='clk'){const c=store.get('clock',null);if(c){const L=store.get('log',[]);L.unshift({who:'BLS-0001 · Relationship Manager',inn:c,out:Date.now(),src:'Hub button'});store.set('log',L)}store.set('clock',c?null:Date.now());render();return}
-});
-document.addEventListener('submit',e=>{
- e.preventDefault();const f=e.target;
- if(f.id==='lg'){const r=codesNow()[$('#code').value.trim().toUpperCase()];if(!r){$('#lgerr').textContent='That code is not recognised. Check the message we sent you.';return}const[d,i]=r.split(':');me=i!==undefined?+i:null;door=d;tab=0;render();scrollTo(0,0)}
- if(f.dataset.chg!==undefined){const role=f.dataset.role,v=f.querySelector('input').value.trim().toUpperCase().replace(/[^A-Z0-9-]/g,'');const C={...codesNow()};if(v.length<6){f.querySelector('.msg').textContent='Use at least 6 letters or numbers.';return}if(C[v]&&C[v]!==role){f.querySelector('.msg').textContent='That code is taken.';return}Object.keys(C).forEach(k=>{if(C[k]===role)delete C[k]});C[v]=role;store.set('codes',C);render()}
- if(f.id==='wait'){$('#waitok').textContent='You are on the list. First class dates come to your inbox first (sample: nothing is sent yet).'}
- if(f.id==='gate'){const L=store.get('list',[]);L.unshift({n:$('#gn').value.trim(),e:$('#ge').value.trim(),w:$('#gw').value,what:FREE[gate][0],t:Date.now()});store.set('list',L);got=gate;render();return}
- if(f.id==='sub'){$('#subok').textContent='Thank you. The book is on its way to your inbox (sample: nothing is sent yet).'}
- if(f.id==='lead'){const a=form.a,r=REC(a),t=`Hello Baselinks, I'm ${$('#ln').value.trim()} (${$('#lw').value.trim()}).\nI took the Start Here test:\n• ${a.who}\n• ${a.pain}\n• Clients in: ${a.where}\n• Timing: ${a.when}\nYou recommended: ${r.n}. What's next?`;const L=store.get('prospects',[]);L.unshift({n:$('#ln').value.trim(),w:$('#lw').value.trim(),rec:r.n,t:Date.now()});store.set('prospects',L);$('#leadok').textContent='Opening WhatsApp with your answers. Press send and we reply the same working day.';window.open('https://wa.me/2347070000867?text='+encodeURIComponent(t),'_blank')}
-});
-render();
-}
-</script>
-</body>
+    <template id="page-login">
+      <section class="pad login">
+        <h1 class="login-title">Own it.</h1>
+        <p class="login-note">Tap your card, or sign in.</p>
+        <button class="btn gold login-tap" type="button" id="tapceo">Simulate my card tap</button>
+        <form class="login-form" id="lg">
+          <label class="text-sm" for="code">Access code</label><input class="login-input" id="code" required /><button class="btn gold" type="submit">
+            Open
+          </button>
+          <p class="login-error" id="lgerr" role="alert"></p>
+        </form>
+      </section>
+    </template>
+  </body>
 </html>

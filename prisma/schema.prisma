@@ -1,0 +1,543 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  CLIENT
+  STAFF
+  CEO
+}
+
+enum Tier {
+  STANDARD
+  PREMIUM
+  PARTNER
+}
+
+enum Stage {
+  FIRST_JOB
+  RETURNING
+  RETAINER
+  PARTNER
+}
+
+enum Progress {
+  DEPOSIT
+  ACTIVE
+  PAUSED
+  DELIVERED
+}
+
+enum PaymentState {
+  PENDING
+  VERIFIED
+  FAILED
+}
+
+enum CardLevel {
+  TAP
+  PROFILE
+  HUB
+}
+
+enum Category {
+  BEFORE
+  AFTER
+  SOURCE
+  DELIVERY
+  INTERNAL
+}
+
+enum Channel {
+  INBOX
+  EMAIL
+  WHATSAPP
+}
+
+model User {
+  id               String          @id
+  email            String          @unique
+  name             String
+  emailVerified    Boolean         @default(false)
+  image            String?
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  role             Role            @default(CLIENT)
+  active           Boolean         @default(true)
+  twoFactorEnabled Boolean         @default(false)
+  sessions         Session[]
+  accounts         Account[]
+  twoFactors       TwoFactor[]
+  client           Client?
+  staff            Staff?
+  notifications    Notification[]
+  audits           AuditLog[]
+  cards            NFCCard[]
+  profile          DigitalProfile?
+}
+
+model Session {
+  id        String   @id
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Account {
+  id                    String    @id
+  userId                String
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accountId             String
+  providerId            String
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+
+  @@unique([providerId, accountId])
+  @@index([userId])
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+}
+
+model TwoFactor {
+  failedVerificationCount Int       @default(0)
+  lockedUntil             DateTime?
+  id                      String    @id
+  userId                  String
+  user                    User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  secret                  String
+  backupCodes             String
+  verified                Boolean   @default(true)
+
+  @@index([secret])
+  @@index([userId])
+}
+
+model Staff {
+  id          String           @id @default(cuid())
+  userId      String           @unique
+  user        User             @relation(fields: [userId], references: [id])
+  isManager   Boolean          @default(false)
+  phone       String?
+  joined      DateTime         @default(now())
+  clients     Client[]
+  assignments LeadAssignment[]
+  attendance  Attendance[]
+  tasks       Task[]
+  commissions Commission[]
+  rewards     Reward[]
+  targets     Target[]
+}
+
+model Client {
+  id            String         @id @default(cuid())
+  userId        String         @unique
+  user          User           @relation(fields: [userId], references: [id])
+  managerId     String
+  manager       Staff          @relation(fields: [managerId], references: [id])
+  tier          Tier           @default(STANDARD)
+  stage         Stage          @default(FIRST_JOB)
+  phone         String
+  zone          String         @default("Africa/Lagos")
+  avatar        String?
+  brands        Brand[]
+  appointments  Appointment[]
+  subscriptions Subscription[]
+
+  @@index([managerId])
+}
+
+model Brand {
+  id       String    @id @default(cuid())
+  name     String
+  clientId String
+  client   Client    @relation(fields: [clientId], references: [id])
+  projects Project[]
+
+  @@unique([clientId, name])
+}
+
+model Lead {
+  id          String           @id @default(cuid())
+  reference   String           @unique
+  name        String
+  phone       String
+  answers     Json
+  package     String
+  fingerprint String           @unique
+  createdAt   DateTime         @default(now())
+  dueAt       DateTime
+  respondedAt DateTime?
+  note        String?
+  assignments LeadAssignment[]
+
+  @@index([respondedAt, dueAt])
+}
+
+model LeadAssignment {
+  id        String    @id @default(cuid())
+  leadId    String
+  lead      Lead      @relation(fields: [leadId], references: [id])
+  staffId   String
+  staff     Staff     @relation(fields: [staffId], references: [id])
+  createdAt DateTime  @default(now())
+  endedAt   DateTime?
+
+  @@index([staffId, endedAt])
+  @@index([leadId])
+}
+
+model Project {
+  id           String             @id @default(cuid())
+  name         String
+  brandId      String
+  brand        Brand              @relation(fields: [brandId], references: [id])
+  state        Progress           @default(DEPOSIT)
+  createdAt    DateTime           @default(now())
+  promisedAt   DateTime?
+  deliveredAt  DateTime?
+  progress     Int                @default(0)
+  nextStep     String?
+  loyalty      Boolean            @default(false)
+  milestones   ProjectMilestone[]
+  tasks        Task[]
+  invoices     Invoice[]
+  files        FileAsset[]
+  study        CaseStudy?
+  subscription Subscription?
+
+  @@index([brandId])
+  @@index([state, promisedAt])
+}
+
+model ProjectMilestone {
+  id        String   @id @default(cuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id])
+  title     String
+  dueAt     DateTime
+  completed Boolean  @default(false)
+
+  @@index([projectId])
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  staffId   String
+  staff     Staff    @relation(fields: [staffId], references: [id])
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id])
+  title     String
+  dueAt     DateTime
+  completed Boolean  @default(false)
+
+  @@index([staffId, dueAt])
+}
+
+model Invoice {
+  id             String        @id @default(cuid())
+  reference      String        @unique
+  projectId      String
+  project        Project       @relation(fields: [projectId], references: [id])
+  issuedAt       DateTime      @default(now())
+  dueAt          DateTime
+  subtotal       BigInt
+  vat            BigInt
+  total          BigInt
+  received       BigInt        @default(0)
+  currency       String        @default("NGN")
+  bank           String
+  paidAt         DateTime?
+  subscriptionId String?
+  subscription   Subscription? @relation(fields: [subscriptionId], references: [id])
+  cycle          String?       @unique
+  items          InvoiceItem[]
+  payments       Payment[]
+
+  @@index([projectId])
+  @@index([dueAt, paidAt])
+}
+
+model InvoiceItem {
+  id        String  @id @default(cuid())
+  invoiceId String
+  invoice   Invoice @relation(fields: [invoiceId], references: [id])
+  label     String
+  amount    BigInt
+
+  @@index([invoiceId])
+}
+
+model Payment {
+  id         String       @id @default(cuid())
+  reference  String       @unique
+  providerId String?      @unique
+  invoiceId  String
+  invoice    Invoice      @relation(fields: [invoiceId], references: [id])
+  amount     BigInt
+  currency   String
+  state      PaymentState @default(PENDING)
+  provider   String
+  createdAt  DateTime     @default(now())
+  verifiedAt DateTime?
+  commission Commission?
+
+  @@index([invoiceId, state])
+  @@index([verifiedAt])
+}
+
+model Subscription {
+  id        String    @id @default(cuid())
+  clientId  String
+  client    Client    @relation(fields: [clientId], references: [id])
+  projectId String    @unique
+  project   Project   @relation(fields: [projectId], references: [id])
+  amount    BigInt
+  nextAt    DateTime
+  active    Boolean   @default(true)
+  invoices  Invoice[]
+
+  @@index([clientId])
+}
+
+model Commission {
+  id        String  @id @default(cuid())
+  paymentId String  @unique
+  payment   Payment @relation(fields: [paymentId], references: [id])
+  staffId   String
+  staff     Staff   @relation(fields: [staffId], references: [id])
+  amount    BigInt
+  period    String
+
+  @@index([staffId, period])
+}
+
+model Target {
+  id          String @id @default(cuid())
+  period      String
+  staffId     String
+  staff       Staff  @relation(fields: [staffId], references: [id])
+  minimum     BigInt
+  full        BigInt
+  basisPoints Int
+
+  @@unique([period, staffId])
+}
+
+model Reward {
+  id        String   @id @default(cuid())
+  staffId   String
+  staff     Staff    @relation(fields: [staffId], references: [id])
+  reason    String
+  amount    BigInt
+  createdAt DateTime @default(now())
+
+  @@unique([staffId, reason])
+}
+
+model Attendance {
+  id      String    @id @default(cuid())
+  staffId String
+  staff   Staff     @relation(fields: [staffId], references: [id])
+  start   DateTime  @default(now())
+  end     DateTime?
+  openKey String?   @unique
+
+  @@index([staffId, start])
+}
+
+model Holiday {
+  id       String    @id @default(cuid())
+  date     DateTime  @unique
+  name     String
+  campaign Campaign?
+}
+
+model Campaign {
+  id         String    @id @default(cuid())
+  holidayId  String    @unique
+  holiday    Holiday   @relation(fields: [holidayId], references: [id])
+  deadline   DateTime
+  preparedAt DateTime?
+}
+
+model Appointment {
+  id       String   @id @default(cuid())
+  clientId String
+  client   Client   @relation(fields: [clientId], references: [id])
+  title    String
+  startsAt DateTime
+
+  @@index([clientId, startsAt])
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  userId      String?
+  user        User?     @relation(fields: [userId], references: [id])
+  channel     Channel
+  subject     String
+  body        String
+  destination String?
+  key         String    @unique
+  createdAt   DateTime  @default(now())
+  readAt      DateTime?
+  sentAt      DateTime?
+  resolvedAt  DateTime?
+  urgent      Boolean   @default(false)
+  attempts    Int       @default(0)
+  retryAt     DateTime  @default(now())
+
+  @@index([userId, createdAt])
+  @@index([sentAt, retryAt])
+}
+
+model FileAsset {
+  id        String        @id @default(cuid())
+  projectId String
+  project   Project       @relation(fields: [projectId], references: [id])
+  name      String
+  category  Category
+  archived  Boolean       @default(false)
+  versions  FileVersion[]
+
+  @@unique([projectId, category, name])
+}
+
+model FileVersion {
+  id        String    @id @default(cuid())
+  assetId   String
+  asset     FileAsset @relation(fields: [assetId], references: [id])
+  key       String    @unique
+  media     String
+  size      Int
+  createdAt DateTime  @default(now())
+
+  @@index([assetId, createdAt])
+}
+
+model CaseStudy {
+  id           String    @id @default(cuid())
+  projectId    String    @unique
+  project      Project   @relation(fields: [projectId], references: [id])
+  title        String
+  industry     String
+  challenge    String
+  direction    String
+  solution     String
+  results      String
+  deliverables String
+  approvedAt   DateTime?
+
+  @@index([approvedAt])
+}
+
+model NFCCard {
+  id        String    @id @default(cuid())
+  ownerId   String
+  owner     User      @relation(fields: [ownerId], references: [id])
+  level     CardLevel
+  tokenHash String    @unique
+  issuedAt  DateTime  @default(now())
+  revokedAt DateTime?
+  taps      NFCTap[]
+
+  @@index([ownerId])
+}
+
+model NFCTap {
+  id         String    @id @default(cuid())
+  cardId     String
+  card       NFCCard   @relation(fields: [cardId], references: [id])
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  consumedAt DateTime?
+
+  @@index([cardId])
+}
+
+model DigitalProfile {
+  id          String  @id @default(cuid())
+  userId      String  @unique
+  user        User    @relation(fields: [userId], references: [id])
+  displayName String
+  phone       String
+  instagram   String?
+  bio         String?
+  destination String?
+}
+
+model Resource {
+  id       String  @id @default(cuid())
+  title    String
+  edition  String
+  internal Boolean @default(false)
+  archived Boolean @default(false)
+  location String
+
+  @@unique([title, edition])
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String
+  list      String
+  createdAt DateTime @default(now())
+
+  @@unique([email, list])
+}
+
+model CommunityRequest {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  message   String
+  createdAt DateTime @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  record    String
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([record])
+}
+
+model SystemSetting {
+  key       String   @id
+  value     Json
+  counter   Int      @default(0)
+  updatedAt DateTime @updatedAt
+}

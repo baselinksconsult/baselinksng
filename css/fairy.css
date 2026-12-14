@@ -1,0 +1,593 @@
+/* VOICE: warm, magical, simple enough for a parent at a glance
+   IDEA: the invitation comes alive; each guest's pass is theirs alone
+   PICTURE: the Winged M crest, wings fluttering, gold dust and falling petals
+   COLOUR and TYPE: petal paper #FBF6F9 ground, lilac #CDA6D6 and pink #E3B7C6 washes, royal purple #6C2F78 words, sage #A7B893 leaves only, gold #C6A14E lines only; Pinyon Script for the name, Cormorant for headings, Montserrat for body and every number
+   LAYOUT: one centred column, one step on screen at a time */
+@font-face {
+  font-family: PS;
+  src: url(../fonts/fairy-script.woff2) format('woff2');
+}
+@font-face {
+  font-family: CG;
+  font-weight: 500;
+  src: url(../fonts/cormorant-medium.woff2) format('woff2');
+}
+@font-face {
+  font-family: CG;
+  font-weight: 600;
+  src: url(../fonts/cormorant-semibold.woff2) format('woff2');
+}
+@font-face {
+  font-family: MS;
+  font-weight: 400;
+  src: url(../fonts/montserrat-regular.woff2) format('woff2');
+}
+@font-face {
+  font-family: MS;
+  font-weight: 500;
+  src: url(../fonts/montserrat-medium.woff2) format('woff2');
+}
+@font-face {
+  font-family: MS;
+  font-weight: 600;
+  src: url(../fonts/montserrat-semibold.woff2) format('woff2');
+}
+:root {
+  color-scheme: light;
+  --paper: #fbf6f9;
+  --lilac: #cda6d6;
+  --pink: #e3b7c6;
+  --purple: #6c2f78;
+  --sage: #a7b893;
+  --gold: #c6a14e;
+  --goldtext: #7e6420;
+  --ink: #2b1f33;
+  --muted: #76687c;
+  --line: #eadde8;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 MS,
+    system-ui,
+    sans-serif;
+  overflow-x: clip;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+img,
+svg {
+  -webkit-user-drag: none;
+}
+h1,
+h2,
+h3 {
+  font-family: CG, Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  color: var(--purple);
+  text-wrap: balance;
+}
+.wrap {
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 24px 20px 60px;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--goldtext);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.name {
+  font-family: PS, cursive;
+  color: var(--purple);
+  font-size: clamp(46px, 14vw, 64px);
+  line-height: 1.1;
+  margin: 4px 0 0;
+}
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--purple);
+  color: #fff;
+  font:
+    600 15px MS,
+    sans-serif;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  margin-top: 14px;
+}
+.btn.soft {
+  background: #fff;
+  color: var(--purple);
+  border: 1.5px solid var(--lilac);
+}
+.btn:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 18px;
+  box-shadow: 0 10px 30px rgba(108, 47, 120, 0.08);
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 14px 0 6px;
+}
+input {
+  width: 100%;
+  min-height: 50px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 0 14px;
+  font:
+    500 17px MS,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-user-select: text;
+  user-select: text;
+}
+.code {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-align: center;
+  font-weight: 600;
+}
+.msg {
+  font-size: 14px;
+  margin: 10px 0 0;
+  color: var(--purple);
+  min-height: 1.2em;
+}
+.msg.bad {
+  color: #9b2d4d;
+}
+.step {
+  animation: rise 0.6s ease both;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.stepper {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 18px 0 0;
+}
+.stepper i {
+  width: 28px;
+  height: 4px;
+  border-radius: 9px;
+  background: var(--line);
+}
+.stepper i.on {
+  background: var(--purple);
+}
+.count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 6px 6px 6px 14px;
+  margin-top: 8px;
+}
+.count button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--lilac);
+  color: var(--purple);
+  font: 600 22px MS;
+  cursor: pointer;
+}
+.count b {
+  font-weight: 600;
+  min-width: 24px;
+  text-align: center;
+}
+/* falling petals */
+#petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.petal {
+  position: absolute;
+  top: -30px;
+  width: 14px;
+  height: 10px;
+  border-radius: 70% 0 70% 0;
+  opacity: 0.75;
+  animation: fall linear infinite;
+}
+@keyframes fall {
+  to {
+    transform: translate(var(--dx), 110vh) rotate(540deg);
+  }
+}
+/* crest motion */
+.wingL,
+.wingR {
+  transform-box: fill-box;
+}
+.wingL {
+  transform-origin: 100% 70%;
+  animation: flapL 2.4s ease-in-out infinite;
+}
+.wingR {
+  transform-origin: 0% 70%;
+  animation: flapR 2.4s ease-in-out infinite;
+}
+@keyframes flapL {
+  0%,
+  100% {
+    transform: rotate(0) scaleX(1);
+  }
+  50% {
+    transform: rotate(-7deg) scaleX(0.86);
+  }
+}
+@keyframes flapR {
+  0%,
+  100% {
+    transform: rotate(0) scaleX(1);
+  }
+  50% {
+    transform: rotate(7deg) scaleX(0.86);
+  }
+}
+.crest {
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+.leaf {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: grow 0.5s ease both;
+}
+@keyframes grow {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.spark {
+  animation: twinkle 1.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+.tiara {
+  animation: shine 3s ease-in-out infinite;
+}
+@keyframes shine {
+  50% {
+    filter: drop-shadow(0 0 6px #f3dc9a);
+  }
+}
+.mletter {
+  animation: pop 1s cubic-bezier(0.2, 1.4, 0.4, 1) 0.9s both;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+}
+/* the living pass */
+.pass {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #fff 0%, #f7ecf4 55%, #efe1f3 100%);
+  border: 1px solid var(--line);
+  padding: 22px;
+  margin-top: 18px;
+  box-shadow: 0 16px 40px rgba(108, 47, 120, 0.16);
+}
+.pass .shimmer {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.75) 50%,
+    transparent 60%
+  );
+  animation: sweep 3.2s linear infinite;
+  pointer-events: none;
+}
+@keyframes sweep {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(60%);
+  }
+}
+.wm {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: space-around;
+  justify-content: space-around;
+  transform: rotate(-24deg) scale(1.4);
+  opacity: 0.07;
+  font: 600 12px MS;
+  color: var(--purple);
+  pointer-events: none;
+  letter-spacing: 0.1em;
+}
+.live {
+  font:
+    600 34px MS,
+    sans-serif;
+  letter-spacing: 0.18em;
+  color: var(--purple);
+  text-align: center;
+  margin: 8px 0 2px;
+}
+.bar {
+  height: 5px;
+  border-radius: 9px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--lilac), var(--purple));
+  transition: width 1s linear;
+}
+.dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #5fa35f;
+  box-shadow: 0 0 0 0 rgba(95, 163, 95, 0.6);
+  animation: pulse 1.6s infinite;
+  margin-right: 6px;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgba(95, 163, 95, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(95, 163, 95, 0);
+  }
+}
+.hidden-cover {
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  text-align: center;
+  padding: 30px;
+}
+body.away .hidden-cover {
+  display: flex;
+}
+.demo {
+  margin-top: 26px;
+  border: 1.5px dashed var(--lilac);
+  border-radius: 18px;
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.6);
+}
+.demo button {
+  border: 0;
+  background: var(--lilac);
+  color: var(--purple);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: 600 12px MS;
+  cursor: pointer;
+  margin: 6px 6px 0 0;
+  min-height: 36px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Privacy cover */
+.resting-name {
+  font-size: 44px;
+}
+.resting-copy {
+  color: var(--muted);
+}
+
+/* Crest animation */
+.leaf-delay {
+  animation-delay: calc(0.05s * var(--order) + 0.1s);
+}
+.flower-delay {
+  animation-delay: calc(0.05s * var(--order) + 0.5s);
+}
+.spark-delay {
+  animation-delay: calc(0.23s * var(--order));
+}
+
+/* Invitation and guest details */
+.centered {
+  text-align: center;
+}
+.welcome-crest {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 -6px;
+}
+.welcome-label {
+  margin-top: 8px;
+}
+.welcome-title {
+  font-size: 28px;
+  font-weight: 500;
+}
+.welcome-date {
+  font-weight: 500;
+  margin: 10px 0 0;
+}
+.welcome-host {
+  color: var(--muted);
+  margin: 2px 0 0;
+  font-size: 14px;
+}
+.pass-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.code-heading {
+  font-size: 30px;
+  text-align: center;
+  margin-top: 18px;
+}
+.step-hint {
+  text-align: center;
+  color: var(--muted);
+  margin: 6px 0 0;
+}
+.welcome-guest {
+  text-align: center;
+  margin-top: 18px;
+}
+.guest-family {
+  font-size: 30px;
+  text-align: center;
+}
+.seat-count {
+  color: var(--purple);
+  font-weight: 600;
+}
+.counter-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Guest pass */
+.pass-content {
+  position: relative;
+  text-align: center;
+}
+.pass-crest {
+  display: flex;
+  justify-content: center;
+  margin: -6px 0 -10px;
+}
+.guest-name {
+  font-size: 28px;
+  margin-top: 4px;
+}
+.guest-count {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+.live-card {
+  margin-top: 14px;
+  padding: 14px;
+}
+.live-label {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.live-fill {
+  width: 100%;
+}
+.live-note {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.pass-date {
+  font-weight: 500;
+  margin: 14px 0 0;
+}
+.pass-host {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 2px 0 0;
+}
+
+/* Birthday wishes */
+.wish-crest {
+  display: flex;
+  justify-content: center;
+}
+.wish-heading {
+  font-size: 30px;
+}
+.wish-form {
+  text-align: left;
+}
+.demo-label {
+  color: var(--purple);
+}

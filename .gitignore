@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.next-qa/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.local/
+prisma/demo/schema.prisma
+*.db*
+test-results/
+playwright-report/
+coverage/
+*.log
+.vercel/
+next-env.d.ts

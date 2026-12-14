@@ -1,0 +1,64 @@
+{
+  "name": "baselinks",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:web": "next dev --turbopack --hostname 127.0.0.1 -p 3000",
+    "dev:jobs": "npx --yes inngest-cli@latest dev --no-discovery -u http://localhost:3000/api/inngest",
+    "db:generate": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "db:seed": "tsx prisma/seed.ts",
+    "admin:init": "tsx scripts/init-admin.ts",
+    "db:studio": "prisma studio",
+    "lint": "eslint src tests prisma/seed.ts scripts/init-admin.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1 -p 3000"
+  },
+  "dependencies": {
+    "@better-auth/prisma-adapter": "1.7.30",
+    "@hookform/resolvers": "5.2.2",
+    "@prisma/client": "6.19.3",
+    "@sentry/browser": "10.78.1",
+    "@sentry/node": "10.78.1",
+    "@upstash/redis": "1.41.1",
+    "aws4fetch": "1.0.20",
+    "better-auth": "1.7.30",
+    "dotenv": "16.6.1",
+    "inngest": "3.54.2",
+    "lucide-react": "0.577.0",
+    "motion": "12.23.24",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-hook-form": "7.71.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "autoprefixer": "10.5.4",
+    "eslint": "9.39.2",
+    "postcss": "8.5.31",
+    "prettier": "3.8.1",
+    "prisma": "6.19.3",
+    "tailwindcss": "3.4.19",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.56.1",
+    "vitest": "4.1.0"
+  },
+  "overrides": {
+    "inngest": {
+      "zod": "$zod"
+    }
+  }
+}
