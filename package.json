@@ -10,6 +10,7 @@
     "dev:web": "next dev --turbopack --hostname 127.0.0.1 -p 3000",
     "dev:jobs": "npx --yes inngest-cli@latest dev --no-discovery -u http://localhost:3000/api/inngest",
     "db:generate": "prisma generate",
+    "postinstall": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "admin:init": "tsx scripts/init-admin.ts",
